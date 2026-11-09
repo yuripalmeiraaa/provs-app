@@ -6,6 +6,7 @@ Abra `motion-simples/index.html`. Escolha o tipo (ícones com X/✓, chuva de í
 use as **figurinhas coloridas** (110 ícones: dinheiro, fábrica, drinque, ❌, ✅…) e clique em **Baixar com fundo transparente** (ou **verde**, plano B com chroma key) para usar no CapCut.
 É um arquivo único, sem timeline nem camadas.
 Estilos de palavras: **Colagem (caderno)**, **Legenda minimalista**, **Título gigante**, **Marcador amarelo**, Editorial e Máquina de escrever.
+Objetos no texto: `{placa:TEXTO *DESTAQUE*}`, `{postit:nota}`, `{cartaz:Título|texto}`, `{#1}` (foto com moldura ou adesivo) e `~palavra~` (glitch); todos têm botão.
 Novo: **Palavras no ritmo da fala** (estilo "vídeo narrado fora da caixa": palavras em tipografias mistas, destaque em script rosa,
 adesivos/ícones, fundo de caderno opcional e sincronia com o áudio da narração — por distribuição automática ou marcando no toque).
 
