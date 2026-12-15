@@ -267,6 +267,7 @@
         <input id="linkGerado" readonly aria-label="Link gerado">
         <button class="btn certo" id="copiar" type="button">Copiar</button>
       </div>
+      <a class="btn leve" id="abrirLink" href="#" target="_blank" rel="noopener" style="text-align:center;text-decoration:none">Abrir o link pra testar ↗</a>
       <p class="aviso" id="avisoLink"></p>
     </div>
   </section>
@@ -382,6 +383,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 const ehLink = (s) => /^https:\/\/\S+$/i.test(String(s || "").trim());
 const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
 const CHAVE = "quiz-namorada-v1";
+/* endereço público do site (GitHub Pages): o link pra ela sempre aponta pra cá */
+const SITE_PUBLICO = "https://yuripalmeiraaa.github.io/provs-app/";
 
 function el(tag, cls, texto) {
   const e = document.createElement(tag);
@@ -1274,15 +1277,14 @@ function ligarEditor() {
   $("voltarEditor").onclick = abrirEditor;
 
   $("gerar").onclick = async () => {
-    const link = location.href.split("#")[0] + "#q=" + await codificar(limparConfig(estado));
-    $("linkGerado").value = link;
     const hospedado = location.protocol === "https:" && !/claude\.ai|claudeusercontent/.test(location.host);
+    const link = (hospedado ? location.href.split("#")[0] : SITE_PUBLICO) + "#q=" + await codificar(limparConfig(estado));
+    $("linkGerado").value = link;
+    $("abrirLink").href = link;
     const grande = link.length > 30000
       ? ` Atenção: o link ficou grande (${Math.round(link.length / 1000)} mil caracteres) por causa das fotos enviadas. Se não couber na mensagem, use link de imagem no lugar de algumas fotos.`
       : "";
-    $("avisoLink").textContent = hospedado
-      ? "O quiz inteiro vai dentro do link, fotos incluídas. Se mudar alguma coisa, gere o link de novo antes de mandar." + grande
-      : "Esse link só funciona com o site hospedado na internet (GitHub Pages, Netlify…). Por aqui, use o botão Testar pra ver como fica.";
+    $("avisoLink").textContent = "Esse link abre no Safari (ou em qualquer navegador) e leva ela direto pro quiz, com tudo dentro, fotos incluídas. Se mudar alguma coisa, gere o link de novo antes de mandar." + grande;
     $("painelLink").hidden = false;
     $("painelLink").scrollIntoView({ behavior: "smooth", block: "center" });
   };

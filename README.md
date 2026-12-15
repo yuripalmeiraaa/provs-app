@@ -10,7 +10,10 @@ Um quiz de perguntas com dois botões. Quando ela tenta clicar na resposta errad
 
 O que você escreve fica salvo no seu navegador. Se mudar alguma coisa, gere o link de novo.
 
-## Como publicar
-É um único arquivo HTML, sem dependências. O link só funciona com o site hospedado: GitHub Pages (Settings → Pages), Netlify Drop ou Vercel.
+## Como publicar (GitHub Pages)
+1. No GitHub, abra o repositório → **Settings** → **Pages**.
+2. Em **Source**, escolha **Deploy from a branch**.
+3. Em **Branch**, escolha `claude/trusting-hypatia-hkjm9v` e a pasta `/ (root)`, depois **Save**.
+4. Em 1 ou 2 minutos o site fica no ar em https://yuripalmeiraaa.github.io/provs-app/
 
-As imagens dos memes ficam na pasta `memes/` e vieram do acervo público de modelos do [memegen](https://github.com/jacebrowning/memegen).
+O botão **Gerar link** sempre cria um link nesse endereço, então ele abre no Safari ou em qualquer navegador, mesmo que você tenha montado o quiz pelo Claude.
