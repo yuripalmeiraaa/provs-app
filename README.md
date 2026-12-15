@@ -10,10 +10,13 @@ Um quiz de perguntas com dois botões. Quando ela tenta clicar na resposta errad
 
 O que você escreve fica salvo no seu navegador. Se mudar alguma coisa, gere o link de novo.
 
-## Como publicar (GitHub Pages)
-1. No GitHub, abra o repositório → **Settings** → **Pages**.
-2. Em **Source**, escolha **Deploy from a branch**.
-3. Em **Branch**, escolha `claude/trusting-hypatia-hkjm9v` e a pasta `/ (root)`, depois **Save**.
-4. Em 1 ou 2 minutos o site fica no ar em https://yuripalmeiraaa.github.io/provs-app/
+## Onde o site fica
+Hoje o link pra ela usa o githack, que mostra os arquivos deste repositório público como site:
+https://rawcdn.githack.com/yuripalmeiraaa/provs-app/e82e4f5ec54c6120fb366238074e3719abfddbdc/index.html
 
-O botão **Gerar link** sempre cria um link nesse endereço, então ele abre no Safari ou em qualquer navegador, mesmo que você tenha montado o quiz pelo Claude.
+Esse endereço aponta pra uma versão fixa do site. Se o site mudar, é preciso atualizar `SITE_PUBLICO` no `index.html`.
+
+### Opcional: GitHub Pages
+1. Logado no GitHub, abra o repositório → **Settings** → **Pages**.
+2. Em **Source**, escolha **Deploy from a branch**; em **Branch**, `claude/trusting-hypatia-hkjm9v` e `/ (root)`; **Save**.
+3. Troque `SITE_PUBLICO` no `index.html` por `https://yuripalmeiraaa.github.io/provs-app/`.
