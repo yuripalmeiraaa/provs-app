@@ -2,31 +2,36 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Uma pergunta pra você 💌</title>
-<meta name="claude:search" content="Um site romântico e brincalhão com perguntas de sim ou não para a namorada. Cada pergunta tem dois botões, e o botão da resposta errada foge, encolhe, muda de texto, troca de lugar, dá erro ou se multiplica. No final aparece uma chuva de corações e uma mensagem de amor. Estilo quiz de pedido de namoro, cartão interativo.">
+<meta name="claude:search" content="Um site romântico e brincalhão com perguntas de sim ou não para a namorada, com editor para criar as próprias perguntas. Cada pergunta tem dois botões, e o botão da resposta errada foge, encolhe, muda de texto, troca de lugar, dá erro ou se multiplica, enquanto aparece um meme de reação. No final, chuva de corações e uma mensagem de amor. Estilo quiz de pedido de namoro, cartão interativo.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
 <style>
   :root {
     --rosa: #ff4d8d;
     --rosa-escuro: #d6336c;
     --rosa-claro: #ffe3ee;
+    --borda: #f5c2d6;
     --texto: #4a1730;
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    margin: 0; height: 100%; overflow: hidden;
+  * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; min-height: 100%; }
+  body {
     font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     color: var(--texto);
-    background: linear-gradient(160deg, #ffd6e7 0%, #ffeef5 45%, #f3d9ff 100%);
-    touch-action: manipulation;
-    user-select: none; -webkit-user-select: none;
+    background: linear-gradient(160deg, #ffd6e7 0%, #ffeef5 45%, #f3d9ff 100%) fixed;
   }
-  body { display: grid; place-items: center; padding: 20px; }
+  [hidden] { display: none !important; }
+
+  /* ================= QUIZ ================= */
+  body.modo-quiz { height: 100vh; height: 100dvh; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  #quiz { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
 
   .card {
     position: relative; z-index: 1;
     width: 100%; max-width: 420px;
-    background: rgba(255,255,255,.85);
+    background: rgba(255,255,255,.88);
     backdrop-filter: blur(6px);
     border-radius: 28px;
     padding: 32px 24px 28px;
@@ -36,101 +41,340 @@
   .card.entrar { animation: entrar .45s cubic-bezier(.2,.9,.3,1.3); }
   @keyframes entrar { from { opacity: 0; transform: translateY(24px) scale(.95); } }
 
-  .progresso { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px; }
-  .progresso span { width: 8px; height: 8px; border-radius: 50%; background: #f5c2d6; transition: .3s; }
+  .progresso { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px; flex-wrap: wrap; }
+  .progresso span { width: 8px; height: 8px; border-radius: 50%; background: var(--borda); transition: .3s; }
   .progresso span.feito { background: var(--rosa); }
   .progresso span.atual { background: var(--rosa); width: 22px; border-radius: 6px; }
 
   .emoji { font-size: 64px; line-height: 1; margin-bottom: 12px; display: inline-block; animation: pulo 2s ease-in-out infinite; }
   @keyframes pulo { 50% { transform: translateY(-6px) rotate(-4deg); } }
+  .foto { display: block; max-width: 100%; max-height: 200px; margin: 0 auto 14px; border-radius: 16px; object-fit: contain; }
 
-  h1 { font-size: 24px; margin: 0 0 8px; line-height: 1.25; }
-  .dica { min-height: 22px; font-size: 15px; color: var(--rosa-escuro); margin: 6px 0 18px; transition: opacity .2s; }
+  h1 { font-size: 24px; margin: 0 0 8px; line-height: 1.25; overflow-wrap: anywhere; }
+  .dica { min-height: 22px; font-size: 15px; color: var(--rosa-escuro); margin: 6px 0 18px; }
 
   .botoes { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; min-height: 70px; }
 
   .btn {
     font: inherit; font-weight: 700; font-size: 18px;
     border: none; border-radius: 999px;
-    padding: 14px 28px;
+    padding: 14px 28px; min-height: 48px;
     cursor: pointer;
     white-space: nowrap;
     transition: transform .25s cubic-bezier(.2,.9,.3,1.4), background .2s, opacity .3s, left .3s ease, top .3s ease;
     transform: scale(var(--s, 1));
   }
+  .btn:focus-visible { outline: 3px solid var(--rosa-escuro); outline-offset: 3px; }
   .btn.certo { background: var(--rosa); color: #fff; box-shadow: 0 6px 18px rgba(255, 77, 141, .45); }
   .btn.certo:active { transform: scale(calc(var(--s, 1) * .94)); }
-  .btn.errado { background: #fff; color: var(--rosa-escuro); border: 2px solid #f5c2d6; }
+  .btn.errado { background: #fff; color: var(--rosa-escuro); border: 2px solid var(--borda); }
+  .btn.leve { background: #fff; color: var(--rosa-escuro); border: 2px solid var(--borda); font-size: 16px; padding: 10px 18px; }
 
-  /* camada onde os botões "fugitivos" vivem */
   #palco { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
   #palco > * { pointer-events: auto; position: fixed; }
 
   .tremer { animation: tremer .4s; }
   @keyframes tremer { 20%,60% { transform: translateX(-8px) scale(var(--s,1)); } 40%,80% { transform: translateX(8px) scale(var(--s,1)); } }
-
   .cair { animation: cair 1.1s cubic-bezier(.5,0,.9,.4) forwards; }
   @keyframes cair { 15% { transform: rotate(-12deg); } to { transform: translateY(110vh) rotate(160deg); } }
-
   .sumir { animation: sumir .4s forwards; }
   @keyframes sumir { to { transform: scale(0) rotate(90deg); opacity: 0; } }
-
   .brotar { animation: brotar .35s cubic-bezier(.2,.9,.3,1.5); }
   @keyframes brotar { from { transform: scale(0); } }
 
-  .spinner { display: inline-block; width: 14px; height: 14px; border: 3px solid #f5c2d6; border-top-color: var(--rosa); border-radius: 50%; animation: girar .7s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 3px solid var(--borda); border-top-color: var(--rosa); border-radius: 50%; animation: girar .7s linear infinite; vertical-align: -2px; margin-right: 6px; }
   @keyframes girar { to { transform: rotate(360deg); } }
 
-  /* final */
   .final h1 { font-size: 30px; }
-  .final p { font-size: 17px; line-height: 1.5; margin: 10px 0; }
+  .final p { font-size: 17px; line-height: 1.5; margin: 10px 0; overflow-wrap: anywhere; }
   .final .assinatura { font-style: italic; color: var(--rosa-escuro); margin-top: 16px; }
   .final .contador { font-size: 14px; opacity: .75; }
   .final .btn { margin-top: 18px; }
+  .inicio p { white-space: pre-line; }
 
   .coracao { position: fixed; top: -40px; pointer-events: none; z-index: 0; animation: chover linear forwards; }
   @keyframes chover { to { transform: translateY(115vh) rotate(var(--r)); } }
 
-  .inicio .btn { margin-top: 8px; }
+  #voltarEditor { position: fixed; left: 12px; bottom: 12px; z-index: 20; }
+
+  /* ================= MEMES ================= */
+  #pop {
+    position: fixed; left: 50%; top: 14px; z-index: 30; pointer-events: none;
+    transform: translate(-50%, -140%) rotate(-3deg);
+    transition: transform .35s cubic-bezier(.2,.9,.3,1.3);
+  }
+  #pop.mostrar { transform: translate(-50%, 0) rotate(-3deg); }
+  #pop img { display: block; width: 210px; max-height: 210px; object-fit: cover; border-radius: 10px; border: 4px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.3); background: #000; }
+
+  .meme {
+    width: 210px; aspect-ratio: 1; background: #111; color: #fff;
+    border: 4px solid #fff; border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,.3);
+    display: grid; grid-template-rows: auto 1fr auto; align-items: center;
+    text-align: center; padding: 8px; overflow: hidden;
+    font-family: Anton, Impact, "Arial Black", sans-serif;
+    text-transform: uppercase; letter-spacing: .5px;
+    text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000;
+  }
+  .meme .txt { font-size: 21px; line-height: 1.05; }
+  .meme .arte { font-size: 84px; line-height: 1; text-shadow: none; }
+  .meme.drake { grid-template-rows: 1fr 1fr; grid-template-columns: 1fr 1fr; padding: 0; background: #fff; }
+  .meme.drake > div { display: grid; place-items: center; height: 100%; padding: 6px; }
+  .meme.drake .arte { font-size: 54px; background: #ffd23f; }
+  .meme.drake .arte:nth-child(3) { background: #9be564; }
+  .meme.drake .txt { color: #111; text-shadow: none; font-size: 17px; }
+
+  /* ================= EDITOR ================= */
+  #editor { max-width: 760px; margin: 0 auto; padding: 24px 16px 140px; }
+  #editor header { text-align: center; margin: 8px 0 22px; }
+  #editor header h1 { font-size: 34px; line-height: 1.05; margin: 0 0 8px; }
+  #editor header p { margin: 0; font-size: 16px; }
+  .painel { background: rgba(255,255,255,.9); border-radius: 22px; padding: 20px; margin-bottom: 16px; box-shadow: 0 10px 30px rgba(214, 51, 108, .12); }
+  .painel h2 { font-size: 19px; margin: 0 0 14px; }
+  .grade { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr)); gap: 12px; }
+  .grade .cheio { grid-column: 1 / -1; }
+  label { display: grid; gap: 5px; font-size: 14px; font-weight: 600; }
+  label small { font-weight: 400; opacity: .7; }
+  input, select, textarea {
+    font: inherit; font-size: 16px; color: var(--texto);
+    width: 100%; padding: 11px 12px; min-height: 44px;
+    border: 2px solid var(--borda); border-radius: 12px; background: #fff;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--rosa); box-shadow: 0 0 0 3px rgba(255,77,141,.18); }
+  .linha-meme { display: flex; gap: 8px; }
+  .linha-meme select, .linha-meme input { flex: 1; }
+  .q { border: 2px solid var(--borda); border-radius: 18px; padding: 16px; margin-bottom: 14px; background: #fff; }
+  .q-topo { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 12px; }
+  .q-topo strong { font-size: 16px; }
+  .acoes { display: flex; gap: 6px; }
+  .mini { font: inherit; font-size: 16px; width: 44px; height: 44px; flex: none; border-radius: 12px; border: 2px solid var(--borda); background: #fff; cursor: pointer; }
+  .mini:disabled { opacity: .35; cursor: default; }
+  .mini:focus-visible { outline: 3px solid var(--rosa-escuro); }
+  .q:not([data-truque="mudarTexto"]) .so-texto { display: none; }
+  .q:not([data-meme="url"]) .so-url { display: none; }
+  .add { width: 100%; border-style: dashed; }
+  .barra {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
+    padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.95); backdrop-filter: blur(8px);
+    box-shadow: 0 -8px 30px rgba(214, 51, 108, .15);
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  }
+  .barra .btn { font-size: 16px; padding: 12px 20px; }
+  .link-box { display: grid; gap: 10px; }
+  .link-box input { font-size: 14px; }
+  .aviso { font-size: 14px; line-height: 1.5; background: var(--rosa-claro); border-radius: 12px; padding: 10px 12px; margin: 0; }
+  .salvo { font-size: 13px; opacity: .7; text-align: center; margin-top: 4px; }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
 </style>
 </head>
 <body>
 
-<div id="card" class="card"></div>
+<!-- ============ EDITOR ============ -->
+<main id="editor" hidden>
+  <header>
+    <h1>Monte o seu quiz 💌</h1>
+    <p>Escreva as perguntas, escolha a pegadinha e o meme de cada uma, depois gere o link pra mandar pra ela.</p>
+  </header>
+
+  <section class="painel">
+    <h2>💁 Sobre vocês</h2>
+    <div class="grade">
+      <label>Nome (ou apelido) dela <input id="f-nomeDela" maxlength="40"></label>
+      <label>Seu nome <input id="f-seuNome" maxlength="40"></label>
+      <label class="cheio">Mensagem de boas-vindas <textarea id="f-mensagemInicial" maxlength="300"></textarea></label>
+      <label class="cheio">Mensagem final <small>(aparece quando ela termina)</small> <textarea id="f-mensagemFinal" maxlength="800"></textarea></label>
+      <label class="cheio">Imagem final <small>(um emoji ou o link de uma foto/GIF)</small> <input id="f-imagemFinal" maxlength="500"></label>
+    </div>
+  </section>
+
+  <section class="painel">
+    <h2>❓ Perguntas</h2>
+    <div id="lista"></div>
+    <button class="btn leve add" id="addPergunta" type="button">+ Adicionar pergunta</button>
+  </section>
+
+  <section class="painel" id="painelLink" hidden>
+    <h2>🔗 Link pra mandar pra ela</h2>
+    <div class="link-box">
+      <div class="linha-meme">
+        <input id="linkGerado" readonly aria-label="Link gerado">
+        <button class="btn certo" id="copiar" type="button">Copiar</button>
+      </div>
+      <p class="aviso" id="avisoLink"></p>
+    </div>
+  </section>
+
+  <p class="salvo">Tudo que você escreve fica salvo neste navegador.</p>
+</main>
+
+<div class="barra" id="barraEditor" hidden>
+  <button class="btn leve" id="restaurar" type="button">↺ Exemplo</button>
+  <button class="btn leve" id="previa" type="button">👀 Testar</button>
+  <button class="btn certo" id="gerar" type="button">🔗 Gerar link</button>
+</div>
+
+<!-- ============ QUIZ ============ -->
+<div id="quiz" hidden><div id="card" class="card"></div></div>
 <div id="palco"></div>
+<div id="pop" aria-live="polite"></div>
+<button class="btn leve" id="voltarEditor" type="button" hidden>✏️ Voltar a editar</button>
 
 <script>
-/* =========================================================
-   ✏️  EDITE AQUI — é só trocar os textos
-   Truques disponíveis para o botão errado:
-     "fugir"      → o botão foge quando ela tenta tocar
-     "encolher"   → o errado diminui e o certo cresce
-     "mudarTexto" → o errado vai mudando de texto até virar "Sim"
-     "trocar"     → os botões trocam de lugar
-     "multiplicar"→ aparecem vários botões certos pela tela
-     "carregando" → finge processar, dá erro e o botão cai
-   ========================================================= */
-const CONFIG = {
+{
+/* =================== MEMES PRONTOS =================== */
+const MEMES = [
+  { id: "tirando",   nome: "🤨 Tá me tirando?",           arte: "🤨", cima: "Tá me tirando?", baixo: "" },
+  { id: "naopode",   nome: "😱 Não pode ser",             arte: "😱", cima: "Não pode ser", baixo: "Ela errou" },
+  { id: "tudobem",   nome: "🐶🔥 Tá tudo bem (não tá)",    arte: "🐶🔥", cima: "Tá tudo bem", baixo: "(não tá)" },
+  { id: "drake",     nome: "🙅‍♂️👉 Drake (certo × errado)", drake: true, a: "🙅‍♂️", ta: "Clicar no certo", b: "😏👉", tb: "Clicar no errado" },
+  { id: "calabreso", nome: "🫠 Calma, calabreso",          arte: "🫠", cima: "Calma,", baixo: "calabreso" },
+  { id: "patrao",    nome: "😤 Aí não, meu patrão",        arte: "😤", cima: "Aí não,", baixo: "meu patrão" },
+  { id: "palhaco",   nome: "🤡 Eu achando que ia acertar", arte: "🤡", cima: "Eu achando", baixo: "que ela ia acertar" },
+  { id: "eoque",     nome: "👁️👄👁️ É o quê?",               arte: "👁️👄👁️", cima: "É o quê?", baixo: "" },
+  { id: "caco",      nome: "🐸☕ Não é da minha conta",     arte: "🐸☕", cima: "Mas isso não é", baixo: "da minha conta" },
+  { id: "rota",      nome: "🧭 Recalculando rota",         arte: "🧭", cima: "Recalculando", baixo: "rota..." },
+  { id: "erro404",   nome: "🧐 Erro 404",                  arte: "🧐", cima: "Erro 404", baixo: "Amor não encontrado" },
+  { id: "chorei",    nome: "😭 Chorei de verdade",         arte: "😭", cima: "Chorei", baixo: "de verdade" },
+  { id: "aceita",    nome: "🗿 Aceita que dói menos",      arte: "🗿", cima: "Aceita", baixo: "que dói menos" },
+  { id: "gato",      nome: "😼 O gato te julgando",        arte: "😼", cima: "Eu te julgando", baixo: "em silêncio" },
+  { id: "serio",     nome: "🙄 Sério que clicou aí?",      arte: "🙄", cima: "Sério mesmo", baixo: "que você clicou aí?" },
+  { id: "coracao",   nome: "💔 Meu coração partiu",        arte: "💔", cima: "Meu coração", baixo: "partiu em 2" },
+  { id: "confia",    nome: "😏 Confia, clica no outro",    arte: "😏", cima: "Confia", baixo: "clica no outro" },
+  { id: "detetive",  nome: "🕵️ Muito suspeito",            arte: "🕵️", cima: "Hmm...", baixo: "muito suspeito" },
+];
+const MEME_POR_ID = Object.fromEntries(MEMES.map(m => [m.id, m]));
+
+const TRUQUES = [
+  ["fugir",       "🏃 O botão errado foge"],
+  ["encolher",    "🔍 O errado encolhe e o certo cresce"],
+  ["mudarTexto",  "💬 O errado muda de texto até virar Sim"],
+  ["trocar",      "🔄 Os botões trocam de lugar"],
+  ["carregando",  "⏳ Finge carregar, dá erro e cai"],
+  ["multiplicar", "✨ Aparecem vários botões certos"],
+  ["aleatorio",   "🎲 Surpresa (sorteia uma)"],
+];
+const NOMES_TRUQUES = TRUQUES.map(t => t[0]).filter(t => t !== "aleatorio");
+
+/* =================== EXEMPLO =================== */
+const EXEMPLO = {
   nomeDela: "Amor",
   seuNome: "Seu namorado",
+  mensagemInicial: "Preparei umas perguntinhas pra você.\nResponda com sinceridade 😇",
   mensagemFinal: "Você acertou todas (mesmo tentando errar 😏). Obrigado por ser essa pessoa incrível na minha vida. Eu te amo muito! ❤️",
-
+  imagemFinal: "💖",
   perguntas: [
-    { emoji: "🥺", pergunta: "Você me ama?",                         certo: "Sim 💖",        errado: "Não",      truque: "fugir" },
-    { emoji: "😎", pergunta: "Quem é o namorado mais lindo do mundo?", certo: "Você, claro 😍", errado: "Outro",    truque: "encolher" },
-    { emoji: "🍕", pergunta: "Topa sair comigo esse fim de semana?",   certo: "Topo!",         errado: "Não",      truque: "mudarTexto",
-      textosErrados: ["Tem certeza? 🤨", "Pensa bem...", "Última chance!", "Vou chorar 😢", "Sim 💖"] },
-    { emoji: "🤔", pergunta: "Quem tem sempre razão?",                 certo: "Você, amor",    errado: "Eu",       truque: "trocar" },
-    { emoji: "💯", pergunta: "Que nota você dá pro nosso namoro?",     certo: "10 ✨",          errado: "9",        truque: "carregando" },
-    { emoji: "💍", pergunta: "Vai ficar comigo pra sempre?",           certo: "Pra sempre 💞", errado: "Não sei",  truque: "multiplicar" },
+    { emoji: "🥺", pergunta: "Você me ama?",                          certo: "Sim 💖",         errado: "Não",     truque: "fugir",       meme: "naopode" },
+    { emoji: "😎", pergunta: "Quem é o namorado mais lindo do mundo?", certo: "Você, claro 😍", errado: "Outro",   truque: "encolher",    meme: "tirando" },
+    { emoji: "🍕", pergunta: "Topa sair comigo esse fim de semana?",   certo: "Topo!",          errado: "Não",     truque: "mudarTexto",  meme: "chorei",
+      textos: "Tem certeza? 🤨\nPensa bem...\nÚltima chance!\nVou chorar 😢\nSim 💖" },
+    { emoji: "🤔", pergunta: "Quem tem sempre razão?",                  certo: "Você, amor",     errado: "Eu",      truque: "trocar",      meme: "drake" },
+    { emoji: "💯", pergunta: "Que nota você dá pro nosso namoro?",      certo: "10 ✨",           errado: "9",       truque: "carregando",  meme: "erro404" },
+    { emoji: "💍", pergunta: "Vai ficar comigo pra sempre?",            certo: "Pra sempre 💞",  errado: "Não sei", truque: "multiplicar", meme: "aleatorio" },
   ],
 };
-/* ========================================================= */
+const NOVA_PERGUNTA = { emoji: "💘", pergunta: "", certo: "Sim", errado: "Não", truque: "aleatorio", meme: "aleatorio", memeUrl: "", textos: "" };
 
-const card = document.getElementById("card");
-const palco = document.getElementById("palco");
-let indice = 0;
-let errosTotais = 0;
+/* =================== UTILIDADES =================== */
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const ehLink = (s) => /^https:\/\/\S+$/i.test(String(s || "").trim());
+const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
+const CHAVE = "quiz-namorada-v1";
+
+function el(tag, cls, texto) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+}
+
+function limparConfig(c) {
+  const s = (v, max) => String(v ?? "").slice(0, max);
+  const base = c && typeof c === "object" ? c : {};
+  const perguntas = Array.isArray(base.perguntas) ? base.perguntas.slice(0, 40) : [];
+  return {
+    nomeDela: s(base.nomeDela, 40),
+    seuNome: s(base.seuNome, 40),
+    mensagemInicial: s(base.mensagemInicial, 300),
+    mensagemFinal: s(base.mensagemFinal, 800),
+    imagemFinal: s(base.imagemFinal, 500),
+    perguntas: perguntas.filter(p => p && typeof p === "object").map(p => ({
+      emoji: s(p.emoji, 500), pergunta: s(p.pergunta, 200),
+      certo: s(p.certo, 40), errado: s(p.errado, 40),
+      truque: TRUQUES.some(t => t[0] === p.truque) ? p.truque : "fugir",
+      meme: s(p.meme || "nenhum", 40), memeUrl: s(p.memeUrl, 500), textos: s(p.textos, 400),
+    })),
+  };
+}
+
+/* ---- link: o quiz inteiro vai compactado no endereço (#q=...) ---- */
+function paraBase64(bytes) {
+  let s = ""; for (const b of bytes) s += String.fromCharCode(b);
+  return btoa(s).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+}
+function deBase64(t) {
+  const s = atob(t.replace(/-/g, "+").replace(/_/g, "/"));
+  return Uint8Array.from(s, c => c.charCodeAt(0));
+}
+async function codificar(obj) {
+  const bytes = new TextEncoder().encode(JSON.stringify(obj));
+  if (window.CompressionStream) {
+    const fluxo = new Blob([bytes]).stream().pipeThrough(new CompressionStream("deflate-raw"));
+    return "z" + paraBase64(new Uint8Array(await new Response(fluxo).arrayBuffer()));
+  }
+  return "j" + paraBase64(bytes);
+}
+async function decodificar(t) {
+  const tipo = t[0], bytes = deBase64(t.slice(1));
+  let texto;
+  if (tipo === "z") {
+    const fluxo = new Blob([bytes]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+    texto = await new Response(fluxo).text();
+  } else texto = new TextDecoder().decode(bytes);
+  return JSON.parse(texto);
+}
+
+/* =================== MEME POPUP =================== */
+const pop = $("pop");
+let timerPop = 0, ultimoPop = 0;
+
+function memeElemento(spec, url) {
+  if (spec === "url") {
+    if (!ehLink(url)) return null;
+    const img = document.createElement("img");
+    img.src = url.trim(); img.alt = "meme";
+    return img;
+  }
+  const m = spec === "aleatorio" ? sortear(MEMES) : MEME_POR_ID[spec];
+  if (!m) return null;
+  const d = el("div", "meme" + (m.drake ? " drake" : ""));
+  if (m.drake) d.append(el("div", "arte", m.a), el("div", "txt", m.ta), el("div", "arte", m.b), el("div", "txt", m.tb));
+  else d.append(el("div", "txt", m.cima), el("div", "arte", m.arte), el("div", "txt", m.baixo));
+  return d;
+}
+
+function mostrarMeme(spec, url, forcar) {
+  if (!spec || spec === "nenhum") return;
+  const agora = Date.now();
+  if (!forcar && agora - ultimoPop < 900) return;   // não vira spam no "fugir"
+  const conteudo = memeElemento(spec, url);
+  if (!conteudo) return;
+  ultimoPop = agora;
+  pop.replaceChildren(conteudo);
+  pop.classList.remove("mostrar"); void pop.offsetWidth; pop.classList.add("mostrar");
+  clearTimeout(timerPop);
+  timerPop = setTimeout(() => pop.classList.remove("mostrar"), 2300);
+}
+
+/* =================== QUIZ =================== */
+const card = $("card");
+const palco = $("palco");
+let CONFIG = null, indice = 0, errosTotais = 0;
 
 const dicas = {
   fugir:       ["Ei! Volta aqui 😂", "Tá difícil né? 😏", "Desiste, ele não para 🏃", "Hihi 🙈"],
@@ -139,88 +383,94 @@ const dicas = {
   multiplicar: ["Resposta errada não existe 😌", "Escolhe um, qualquer um 😘", "Mais opções pra você! 💕"],
 };
 
-function el(tag, cls, html) {
-  const e = document.createElement(tag);
-  if (cls) e.className = cls;
-  if (html !== undefined) e.innerHTML = html;
-  return e;
+function visual(valor, padrao) {
+  const v = String(valor || "").trim() || padrao;
+  if (ehLink(v)) {
+    const img = document.createElement("img");
+    img.className = "foto"; img.src = v; img.alt = "";
+    return img;
+  }
+  return el("div", "emoji", v);
 }
 
-function animarCard() {
-  card.classList.remove("entrar");
-  void card.offsetWidth;
-  card.classList.add("entrar");
+function animarCard() { card.classList.remove("entrar"); void card.offsetWidth; card.classList.add("entrar"); }
+
+function abrirQuiz(config, previa) {
+  CONFIG = config;
+  $("editor").hidden = true; $("barraEditor").hidden = true;
+  $("quiz").hidden = false;
+  $("voltarEditor").hidden = !previa;
+  document.body.classList.add("modo-quiz");
+  window.scrollTo(0, 0);
+  telaInicial();
 }
 
 function telaInicial() {
-  palco.innerHTML = "";
-  card.innerHTML = "";
+  palco.replaceChildren();
+  card.replaceChildren();
   card.className = "card inicio";
   animarCard();
   card.append(
     el("div", "emoji", "💌"),
-    el("h1", "", `Oi, ${CONFIG.nomeDela}!`),
-    el("p", "dica", "Preparei umas perguntinhas pra você.<br>Responda com sinceridade 😇"),
+    el("h1", "", `Oi, ${CONFIG.nomeDela || "amor"}!`),
+    el("p", "dica", CONFIG.mensagemInicial || "Responda com sinceridade 😇"),
   );
   const b = el("button", "btn certo", "Começar");
-  b.onclick = () => { indice = 0; errosTotais = 0; mostrarPergunta(); };
+  b.onclick = () => {
+    indice = 0; errosTotais = 0;
+    CONFIG.perguntas.length ? mostrarPergunta() : telaFinal();
+  };
   card.append(b);
 }
 
 function mostrarPergunta() {
-  palco.innerHTML = "";
+  palco.replaceChildren();
   const q = CONFIG.perguntas[indice];
-  card.innerHTML = "";
+  card.replaceChildren();
   card.className = "card";
   animarCard();
 
   const prog = el("div", "progresso");
-  CONFIG.perguntas.forEach((_, i) => {
-    prog.append(el("span", i < indice ? "feito" : i === indice ? "atual" : ""));
-  });
+  CONFIG.perguntas.forEach((_, i) => prog.append(el("span", i < indice ? "feito" : i === indice ? "atual" : "")));
 
-  const dica = el("p", "dica", "&nbsp;");
+  const dica = el("p", "dica", " ");
   const botoes = el("div", "botoes");
-  const certo = el("button", "btn certo", q.certo);
-  const errado = el("button", "btn errado", q.errado);
+  const certo = el("button", "btn certo", q.certo || "Sim");
+  const errado = el("button", "btn errado", q.errado || "Não");
   certo.onclick = acertou;
-
-  // ordem aleatória pra ela não decorar
   if (Math.random() < 0.5) botoes.append(certo, errado); else botoes.append(errado, certo);
 
-  card.append(prog, el("div", "emoji", q.emoji), el("h1", "", q.pergunta), dica, botoes);
+  card.append(prog, visual(q.emoji, "💘"), el("h1", "", q.pergunta || "..."), dica, botoes);
 
+  const truque = q.truque === "aleatorio" ? sortear(NOMES_TRUQUES) : q.truque;
   const ctx = { q, certo, errado, botoes, dica, tentativas: 0 };
-  (truques[q.truque] || truques.fugir)(ctx);
+  (truques[truque] || truques.fugir)(ctx);
 }
 
-function falar(ctx, lista) {
-  ctx.dica.textContent = lista[ctx.tentativas % lista.length];
-}
+function falar(ctx, lista) { ctx.dica.textContent = lista[(ctx.tentativas - 1) % lista.length]; }
 
 function errou(ctx) {
   ctx.tentativas++;
   errosTotais++;
-  if (navigator.vibrate) navigator.vibrate(30);
+  mostrarMeme(ctx.q.meme, ctx.q.memeUrl);
+  if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
 }
 
 function acertou() {
-  palco.innerHTML = "";
+  palco.replaceChildren();
+  pop.classList.remove("mostrar");
   chuvaDeCoracoes(12);
   indice++;
   setTimeout(indice < CONFIG.perguntas.length ? mostrarPergunta : telaFinal, 350);
 }
 
-/* ---------- posição aleatória que não fica embaixo do dedo ---------- */
 function posicaoLivre(w, h, longeDe) {
-  const m = 12;
-  const vw = window.innerWidth, vh = window.innerHeight;
+  const m = 12, vw = window.innerWidth, vh = window.innerHeight;
   let melhor = null;
   for (let i = 0; i < 30; i++) {
     const x = m + Math.random() * Math.max(1, vw - w - 2 * m);
     const y = m + Math.random() * Math.max(1, vh - h - 2 * m);
-    const dx = x + w / 2 - longeDe.x, dy = y + h / 2 - longeDe.y;
-    const d = Math.hypot(dx, dy);
+    const d = Math.hypot(x + w / 2 - longeDe.x, y + h / 2 - longeDe.y);
     if (!melhor || d > melhor.d) melhor = { x, y, d };
     if (d > 160) break;
   }
@@ -232,25 +482,27 @@ function soltarNoPalco(botao) {
   const r = botao.getBoundingClientRect();
   const marcador = el("span");
   marcador.style.cssText = `display:inline-block;width:${r.width}px;height:${r.height}px`;
-  botao.replaceWith(marcador);   // mantém o layout no lugar
+  botao.replaceWith(marcador);
   botao.style.left = r.left + "px";
   botao.style.top = r.top + "px";
   palco.append(botao);
 }
 
-/* ======================= TRUQUES ======================= */
-const truques = {
+function tremer(b) { b.classList.remove("tremer"); void b.offsetWidth; b.classList.add("tremer"); }
 
+const truques = {
   fugir(ctx) {
     const { errado } = ctx;
+    let ultima = 0;
     const fugir = (e) => {
       e.preventDefault();
+      if (Date.now() - ultima < 450) return;   // toque gera pointerdown + click: conta uma vez só
+      ultima = Date.now();
       errou(ctx);
       falar(ctx, dicas.fugir);
       soltarNoPalco(errado);
       const r = errado.getBoundingClientRect();
-      const px = e.clientX ?? r.left + r.width / 2;
-      const py = e.clientY ?? r.top + r.height / 2;
+      const px = e.clientX || r.left + r.width / 2, py = e.clientY || r.top + r.height / 2;
       requestAnimationFrame(() => {
         const p = posicaoLivre(r.width, r.height, { x: px, y: py });
         errado.style.left = p.x + "px";
@@ -280,13 +532,13 @@ const truques = {
 
   mudarTexto(ctx) {
     const { errado, q } = ctx;
-    const textos = q.textosErrados || ["Tem certeza?", "Pensa bem...", "Sim 💖"];
+    let textos = String(q.textos || "").split("\n").map(t => t.trim()).filter(Boolean);
+    if (!textos.length) textos = ["Tem certeza? 🤨", "Pensa bem...", "Última chance!", q.certo || "Sim 💖"];
     errado.onclick = () => {
       if (errado.classList.contains("certo")) return acertou();
       errou(ctx);
-      const t = textos[Math.min(ctx.tentativas - 1, textos.length - 1)];
-      errado.textContent = t;
-      errado.classList.remove("tremer"); void errado.offsetWidth; errado.classList.add("tremer");
+      errado.textContent = textos[Math.min(ctx.tentativas - 1, textos.length - 1)];
+      tremer(errado);
       if (ctx.tentativas >= textos.length) {
         errado.classList.replace("errado", "certo");
         ctx.dica.textContent = "Viu? Até o botão concorda 🥰";
@@ -296,18 +548,16 @@ const truques = {
 
   trocar(ctx) {
     const { certo, errado, botoes } = ctx;
-    certo.onclick = () => { if (Date.now() - ctx.trocouEm > 400) acertou(); };
-    const trocar = (e) => {
+    certo.onclick = () => { if (Date.now() - (ctx.trocouEm || 0) > 400) acertou(); };
+    errado.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       ctx.trocouEm = Date.now();
       errou(ctx);
       falar(ctx, dicas.trocar);
-      // troca a ordem: o dedo cai no botão certo
       if (errado.nextElementSibling === certo) botoes.insertBefore(certo, errado);
       else botoes.insertBefore(errado, certo);
-      certo.classList.remove("tremer"); void certo.offsetWidth; certo.classList.add("tremer");
-    };
-    errado.addEventListener("pointerdown", trocar);
+      tremer(certo);
+    });
     errado.addEventListener("click", (e) => e.preventDefault());
   },
 
@@ -317,36 +567,29 @@ const truques = {
       if (errado.disabled) return;
       errou(ctx);
       errado.disabled = true;
-      errado.innerHTML = '<span class="spinner"></span>Processando...';
+      errado.replaceChildren(el("span", "spinner"), document.createTextNode("Processando..."));
       ctx.dica.textContent = "Analisando sua resposta... 🧐";
-      setTimeout(() => {
-        errado.textContent = "Erro 404 🚫";
-        ctx.dica.textContent = "Resposta não encontrada no sistema 🤷";
-      }, 1600);
-      setTimeout(() => {
-        soltarNoPalco(errado);
-        errado.classList.add("cair");
-        ctx.dica.textContent = "Ops, o botão quebrou. Que pena 😇";
-      }, 2800);
+      setTimeout(() => { errado.textContent = "Erro 404 🚫"; ctx.dica.textContent = "Resposta não encontrada no sistema 🤷"; }, 1600);
+      setTimeout(() => { soltarNoPalco(errado); errado.classList.add("cair"); ctx.dica.textContent = "Ops, o botão quebrou. Que pena 😇"; }, 2800);
       setTimeout(() => errado.remove(), 4000);
     };
   },
 
   multiplicar(ctx) {
     const { errado, q } = ctx;
-    errado.onclick = (e) => {
+    errado.onclick = () => {
       errou(ctx);
       falar(ctx, dicas.multiplicar);
       for (let i = 0; i < 5; i++) {
-        const clone = el("button", "btn certo brotar", q.certo);
+        const clone = el("button", "btn certo brotar", q.certo || "Sim");
         palco.append(clone);
         const r = clone.getBoundingClientRect();
-        clone.style.left = Math.random() * (window.innerWidth - r.width - 24) + 12 + "px";
-        clone.style.top = Math.random() * (window.innerHeight - r.height - 24) + 12 + "px";
+        clone.style.left = Math.random() * Math.max(1, window.innerWidth - r.width - 24) + 12 + "px";
+        clone.style.top = Math.random() * Math.max(1, window.innerHeight - r.height - 24) + 12 + "px";
         clone.onclick = acertou;
       }
       if (ctx.tentativas >= 3) {
-        errado.textContent = q.certo;
+        errado.textContent = q.certo || "Sim";
         errado.classList.replace("errado", "certo");
         errado.onclick = acertou;
       }
@@ -354,31 +597,27 @@ const truques = {
   },
 };
 
-/* ======================= FINAL ======================= */
 function telaFinal() {
-  palco.innerHTML = "";
-  card.innerHTML = "";
+  palco.replaceChildren();
+  card.replaceChildren();
   card.className = "card final";
   animarCard();
   card.append(
-    el("div", "emoji", "💖"),
-    el("h1", "", `Eu sabia, ${CONFIG.nomeDela}!`),
-    el("p", "", CONFIG.mensagemFinal),
+    visual(CONFIG.imagemFinal, "💖"),
+    el("h1", "", `Eu sabia, ${CONFIG.nomeDela || "amor"}!`),
+    el("p", "", CONFIG.mensagemFinal || "Eu te amo! ❤️"),
+    el("p", "contador", errosTotais > 0
+      ? `(Você tentou responder errado ${errosTotais} ${errosTotais === 1 ? "vez" : "vezes"}, mas eu te perdoo 😘)`
+      : "(Não errou nenhuma! Nota 1000 💯)"),
   );
-  if (errosTotais > 0) {
-    card.append(el("p", "contador",
-      `(Você tentou responder errado ${errosTotais} ${errosTotais === 1 ? "vez" : "vezes"}, mas eu te perdoo 😘)`));
-  } else {
-    card.append(el("p", "contador", "(Não errou nenhuma! Nota 1000 💯)"));
-  }
-  card.append(el("p", "assinatura", `— ${CONFIG.seuNome}`));
+  if (CONFIG.seuNome) card.append(el("p", "assinatura", `— ${CONFIG.seuNome}`));
   const b = el("button", "btn certo", "Responder de novo 🔁");
   b.onclick = telaInicial;
   card.append(b);
 
   chuvaDeCoracoes(40);
   const intervalo = setInterval(() => {
-    if (!card.classList.contains("final")) return clearInterval(intervalo);
+    if (!card.classList.contains("final") || $("quiz").hidden) return clearInterval(intervalo);
     chuvaDeCoracoes(4);
   }, 900);
 }
@@ -386,7 +625,7 @@ function telaFinal() {
 function chuvaDeCoracoes(qtd) {
   const tipos = ["❤️", "💖", "💕", "💗", "💘", "🌸"];
   for (let i = 0; i < qtd; i++) {
-    const c = el("span", "coracao", tipos[Math.floor(Math.random() * tipos.length)]);
+    const c = el("span", "coracao", sortear(tipos));
     c.style.left = Math.random() * 100 + "vw";
     c.style.fontSize = 16 + Math.random() * 26 + "px";
     c.style.animationDuration = 2.5 + Math.random() * 3 + "s";
@@ -397,7 +636,148 @@ function chuvaDeCoracoes(qtd) {
   }
 }
 
-telaInicial();
+/* =================== EDITOR =================== */
+let estado = null;
+const CAMPOS = ["nomeDela", "seuNome", "mensagemInicial", "mensagemFinal", "imagemFinal"];
+
+function carregarSalvo() {
+  try { const t = localStorage.getItem(CHAVE); if (t) return limparConfig(JSON.parse(t)); } catch (e) {}
+  return limparConfig(structuredClone(EXEMPLO));
+}
+function salvar() {
+  try { localStorage.setItem(CHAVE, JSON.stringify(estado)); } catch (e) {}
+  $("painelLink").hidden = true;   // o link antigo ficou desatualizado
+}
+
+const opcoes = (lista, sel) => lista.map(([v, n]) => `<option value="${v}"${v === sel ? " selected" : ""}>${n}</option>`).join("");
+const LISTA_MEMES = [
+  ["aleatorio", "🎲 Meme aleatório"],
+  ...MEMES.map(m => [m.id, m.nome]),
+  ["url", "🔗 Meu próprio meme (link de imagem/GIF)"],
+  ["nenhum", "🚫 Sem meme"],
+];
+
+function desenharLista() {
+  const total = estado.perguntas.length;
+  $("lista").innerHTML = estado.perguntas.map((p, i) => `
+    <div class="q" data-i="${i}" data-truque="${esc(p.truque)}" data-meme="${esc(p.meme)}">
+      <div class="q-topo">
+        <strong>Pergunta ${i + 1}</strong>
+        <div class="acoes">
+          <button class="mini" type="button" data-acao="cima" aria-label="Mover para cima" ${i === 0 ? "disabled" : ""}>↑</button>
+          <button class="mini" type="button" data-acao="baixo" aria-label="Mover para baixo" ${i === total - 1 ? "disabled" : ""}>↓</button>
+          <button class="mini" type="button" data-acao="apagar" aria-label="Apagar pergunta">🗑️</button>
+        </div>
+      </div>
+      <div class="grade">
+        <label class="cheio">Pergunta <input data-campo="pergunta" maxlength="200" value="${esc(p.pergunta)}" placeholder="Ex.: Você me acha engraçado?"></label>
+        <label>✅ Resposta certa <input data-campo="certo" maxlength="40" value="${esc(p.certo)}"></label>
+        <label>❌ Resposta errada <input data-campo="errado" maxlength="40" value="${esc(p.errado)}"></label>
+        <label>Emoji ou link de imagem <input data-campo="emoji" maxlength="500" value="${esc(p.emoji)}"></label>
+        <label>Pegadinha do botão errado <select data-campo="truque">${opcoes(TRUQUES, p.truque)}</select></label>
+        <label class="cheio so-texto">Textos que o botão vai mostrando <small>(um por linha; o último vira a resposta certa)</small>
+          <textarea data-campo="textos" maxlength="400" placeholder="Tem certeza?&#10;Pensa bem...&#10;Sim 💖">${esc(p.textos)}</textarea></label>
+        <label class="cheio">Meme quando ela errar
+          <span class="linha-meme"><select data-campo="meme">${opcoes(LISTA_MEMES, p.meme)}</select>
+          <button class="mini" type="button" data-acao="ver" aria-label="Ver meme">👀</button></span></label>
+        <label class="cheio so-url">Link da imagem ou GIF <small>(começando com https://)</small>
+          <input data-campo="memeUrl" maxlength="500" value="${esc(p.memeUrl)}" placeholder="https://..."></label>
+      </div>
+    </div>`).join("") || `<p class="aviso">Nenhuma pergunta ainda. Adicione a primeira 👇</p>`;
+}
+
+function abrirEditor() {
+  palco.replaceChildren();
+  pop.classList.remove("mostrar");
+  document.body.classList.remove("modo-quiz");
+  $("quiz").hidden = true; $("voltarEditor").hidden = true;
+  $("editor").hidden = false; $("barraEditor").hidden = false;
+  CAMPOS.forEach(c => { $("f-" + c).value = estado[c]; });
+  desenharLista();
+}
+
+function ligarEditor() {
+  CAMPOS.forEach(c => $("f-" + c).addEventListener("input", (e) => { estado[c] = e.target.value; salvar(); }));
+
+  const lista = $("lista");
+  lista.addEventListener("input", (e) => {
+    const campo = e.target.dataset.campo;
+    const box = e.target.closest(".q");
+    if (!campo || !box) return;
+    const p = estado.perguntas[+box.dataset.i];
+    p[campo] = e.target.value;
+    if (campo === "truque") box.dataset.truque = p.truque;
+    if (campo === "meme") { box.dataset.meme = p.meme; mostrarMeme(p.meme, p.memeUrl, true); }
+    salvar();
+  });
+
+  lista.addEventListener("click", (e) => {
+    const b = e.target.closest("[data-acao]");
+    if (!b) return;
+    e.preventDefault();
+    const i = +b.closest(".q").dataset.i, ps = estado.perguntas, acao = b.dataset.acao;
+    if (acao === "ver") return mostrarMeme(ps[i].meme, ps[i].memeUrl, true);
+    if (acao === "cima" && i > 0) [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]];
+    if (acao === "baixo" && i < ps.length - 1) [ps[i + 1], ps[i]] = [ps[i], ps[i + 1]];
+    if (acao === "apagar") ps.splice(i, 1);
+    salvar(); desenharLista();
+  });
+
+  $("addPergunta").onclick = () => {
+    estado.perguntas.push({ ...NOVA_PERGUNTA });
+    salvar(); desenharLista();
+    const ultimo = $("lista").lastElementChild;
+    ultimo.scrollIntoView({ behavior: "smooth", block: "center" });
+    ultimo.querySelector("input")?.focus({ preventScroll: true });
+  };
+
+  const rest = $("restaurar");
+  rest.onclick = () => {
+    if (rest.dataset.confirmar !== "1") {
+      rest.dataset.confirmar = "1";
+      rest.textContent = "Apagar tudo? Toque de novo";
+      setTimeout(() => { rest.dataset.confirmar = ""; rest.textContent = "↺ Exemplo"; }, 3000);
+      return;
+    }
+    estado = limparConfig(structuredClone(EXEMPLO));
+    salvar(); abrirEditor();
+    rest.dataset.confirmar = ""; rest.textContent = "↺ Exemplo";
+  };
+
+  $("previa").onclick = () => abrirQuiz(limparConfig(estado), true);
+  $("voltarEditor").onclick = abrirEditor;
+
+  $("gerar").onclick = async () => {
+    const link = location.href.split("#")[0] + "#q=" + await codificar(limparConfig(estado));
+    $("linkGerado").value = link;
+    const hospedado = location.protocol === "https:" && !/claude\.ai|claudeusercontent/.test(location.host);
+    $("avisoLink").textContent = hospedado
+      ? "O quiz inteiro vai dentro do link. Se mudar alguma coisa, gere o link de novo antes de mandar."
+      : "Esse link só funciona com o site hospedado na internet (GitHub Pages, Netlify…). Por aqui, use o botão Testar pra ver como fica.";
+    $("painelLink").hidden = false;
+    $("painelLink").scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+
+  $("copiar").onclick = async () => {
+    const campo = $("linkGerado");
+    try { await navigator.clipboard.writeText(campo.value); }
+    catch (e) { campo.select(); try { document.execCommand("copy"); } catch (e2) {} }
+    $("copiar").textContent = "Copiado! ✓";
+    setTimeout(() => { $("copiar").textContent = "Copiar"; }, 1800);
+  };
+}
+
+/* =================== INÍCIO =================== */
+(async () => {
+  if (location.hash.startsWith("#q=")) {
+    try { return abrirQuiz(limparConfig(await decodificar(location.hash.slice(3))), false); }
+    catch (e) { /* link quebrado: abre o editor */ }
+  }
+  estado = carregarSalvo();
+  ligarEditor();
+  abrirEditor();
+})();
+}
 </script>
 </body>
 </html>
