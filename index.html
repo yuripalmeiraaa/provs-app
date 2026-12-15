@@ -25,7 +25,7 @@
   [hidden] { display: none !important; }
 
   /* ================= QUIZ ================= */
-  body.modo-quiz { height: 100vh; height: 100dvh; overflow: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
+  body.modo-quiz { overflow-x: hidden; touch-action: manipulation; user-select: none; -webkit-user-select: none; }
   #quiz { min-height: 100vh; min-height: 100dvh; display: grid; place-items: center; padding: 20px; }
 
   .card {
@@ -96,6 +96,31 @@
   @keyframes chover { to { transform: translateY(115vh) rotate(var(--r)); } }
 
   #voltarEditor { position: fixed; left: 12px; bottom: 12px; z-index: 20; }
+
+  /* ================= PERGUNTA COM FOTOS ================= */
+  .visual.pequeno { height: 120px; }
+  .visual.pequeno .emoji { font-size: 52px; }
+  .visual.pequeno .foto, .visual.pequeno .meme, .visual.pequeno .meme img { max-height: 120px; }
+  .fotos { display: grid; grid-template-columns: repeat(var(--cols, 2), minmax(0, 1fr)); gap: 10px; width: min(100%, var(--larg, 46vh)); margin: 0 auto; }
+  .foto-op {
+    position: relative; padding: 0; font: inherit; cursor: pointer; overflow: hidden;
+    background: #fff; border: 3px solid #fff; border-radius: 18px;
+    box-shadow: 0 6px 18px rgba(214, 51, 108, .22);
+    transform: scale(var(--s, 1)); transition: transform .3s cubic-bezier(.2,.9,.3,1.4), filter .3s, left .3s ease, top .3s ease;
+  }
+  .foto-op:focus-visible { outline: 3px solid var(--rosa-escuro); outline-offset: 2px; }
+  .foto-op img { display: block; width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--rosa-claro); }
+  .foto-op .nome { display: block; padding: 6px 4px 7px; font-weight: 700; font-size: 14px; color: var(--texto); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .foto-op.virando { transition: transform .25s ease-in; transform: rotateY(90deg); }
+  .foto-op.reprovada { filter: grayscale(1) brightness(.85); pointer-events: none; }
+  .carimbo {
+    position: absolute; left: 50%; top: 42%; transform: translate(-50%, -50%) rotate(-18deg);
+    border: 4px solid #d11a2a; color: #d11a2a; background: rgba(255,255,255,.75);
+    font-family: Anton, Impact, sans-serif; font-size: 20px; padding: 2px 8px; border-radius: 6px; letter-spacing: 1px;
+    animation: carimbar .3s cubic-bezier(.2,.9,.3,1.4); pointer-events: none;
+  }
+  @keyframes carimbar { from { transform: translate(-50%, -50%) rotate(-18deg) scale(2.5); opacity: 0; } }
+  .adesivo { position: absolute; font-size: 34px; line-height: 1; pointer-events: none; animation: brotar .3s cubic-bezier(.2,.9,.3,1.5); }
 
   /* ================= JANELAS E BICHOS ================= */
   #palco > .fundo { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(74, 23, 48, .45); z-index: 40; animation: aparecer .2s; }
@@ -173,6 +198,21 @@
   .q:not([data-truque="mudarTexto"]) .so-texto { display: none; }
   .q:not([data-meme="url"]) .so-url { display: none; }
   .add { width: 100%; border-style: dashed; }
+  .q[data-tipo="fotos"] .so-botoes { display: none; }
+  .q:not([data-tipo="fotos"]) .so-fotos { display: none; }
+  .opcoes-foto { display: grid; gap: 10px; }
+  .op { display: grid; grid-template-columns: 64px minmax(0, 1fr) 44px; gap: 10px; align-items: start; padding: 10px; border-radius: 14px; background: #fff7fa; border: 2px solid var(--borda); }
+  .op.certa { border-color: #2fb36d; background: #effaf3; }
+  .thumb { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; display: grid; place-items: center; background: var(--rosa-claro); font-size: 28px; }
+  .thumb img { width: 100%; height: 100%; object-fit: cover; }
+  .op-campos { display: grid; gap: 6px; }
+  .op-campos input { min-height: 40px; padding: 8px 10px; }
+  .op-campos .linha-meme { flex-wrap: wrap; }
+  .op-campos .linha-meme input { flex: 1 1 150px; }
+  .upload { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; padding: 8px 12px; font-size: 14px; white-space: nowrap; cursor: pointer; }
+  .upload input { display: none; }
+  .marcar-certa { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+  .marcar-certa input { width: 20px; height: 20px; min-height: 0; margin: 0; accent-color: #2fb36d; }
   .previa-meme { display: grid; place-items: center; min-height: 60px; padding: 10px; background: var(--rosa-claro); border-radius: 14px; }
   .previa-meme .meme img { max-height: 150px; }
   .q[data-meme="nenhum"] .previa-meme, .q[data-meme="nenhum"] .so-legenda { display: none; }
@@ -292,9 +332,20 @@ const TRUQUES = [
   ["download",    "📶 Download de coragem que trava em 99%"],
   ["aleatorio",   "🎲 Surpresa (sorteia uma)"],
 ];
-const NOMES_TRUQUES = TRUQUES.map(t => t[0]).filter(t => t !== "aleatorio");
+TRUQUES.splice(TRUQUES.findIndex(t => t[0] === "aleatorio"), 0,
+  ["virarVoce",   "🔄 A foto vira e aparece a sua"],
+  ["carimbo",     "❌ Carimbo de REPROVADO na foto"],
+  ["zoar",        "🤡 Coloca adesivos de palhaço na foto"],
+);
+const SO_BOTOES = ["mudarTexto", "carregando", "multiplicar", "explodir", "desmontar", "download"];
+const SO_FOTOS = ["virarVoce", "carimbo", "zoar"];
+const truquesDo = (tipo) => TRUQUES.filter(([t]) => tipo === "fotos" ? !SO_BOTOES.includes(t) : !SO_FOTOS.includes(t));
+const sortearTruque = (tipo) => sortear(truquesDo(tipo).map(t => t[0]).filter(t => t !== "aleatorio"));
 
 /* =================== EXEMPLO =================== */
+/* fotinhas de exemplo (troque pelas fotos de verdade no editor) */
+const fotoExemplo = (emoji, cor, texto) => "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(
+  `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="${cor}"/><text x="100" y="112" font-size="88" text-anchor="middle">${emoji}</text><text x="100" y="178" font-size="17" font-family="sans-serif" fill="#fff" text-anchor="middle">${texto}</text></svg>`)));
 const EXEMPLO = {
   nomeDela: "Amor",
   seuNome: "Seu namorado",
@@ -304,6 +355,13 @@ const EXEMPLO = {
   perguntas: [
     { emoji: "🥺", pergunta: "Você me ama?",                          certo: "Sim 💖",         errado: "Não",          truque: "fugir",          meme: "pikachu" },
     { emoji: "😎", pergunta: "Quem é o namorado mais lindo do mundo?", certo: "Você, claro 😍", errado: "Outro",        truque: "encolher",       meme: "math-lady" },
+    { tipo: "fotos", emoji: "🤔", pergunta: "Quem é o mais bonito?", truque: "virarVoce", meme: "math-lady", certa: 0,
+      opcoes: [
+        { img: fotoExemplo("😎", "#ff4d8d", "sua foto aqui"), nome: "Eu" },
+        { img: fotoExemplo("🎤", "#6c5ce7", "foto do artista"), nome: "Cantor famoso" },
+        { img: fotoExemplo("🎬", "#00a38c", "foto do artista"), nome: "Ator de Hollywood" },
+        { img: fotoExemplo("⚽", "#e17055", "foto do artista"), nome: "Jogador" },
+      ] },
     { emoji: "🤖", pergunta: "Eu sou um bom namorado?",                certo: "O melhor 🥰",    errado: "Não",          truque: "captcha",        meme: "sk" },
     { emoji: "🍕", pergunta: "Topa sair comigo esse fim de semana?",   certo: "Topo!",          errado: "Não",          truque: "mudarTexto",     meme: "cheems",
       textos: "Tem certeza? 🤨\nPensa bem...\nÚltima chance!\nVou chorar 😢\nSim 💖" },
@@ -315,7 +373,8 @@ const EXEMPLO = {
     { emoji: "♾️", pergunta: "Vai ficar comigo pra sempre?",            certo: "Pra sempre 💞",  errado: "Não sei",      truque: "multiplicar",    meme: "aleatorio" },
   ],
 };
-const NOVA_PERGUNTA = { emoji: "💘", pergunta: "", certo: "Sim", errado: "Não", truque: "aleatorio", meme: "aleatorio", memeUrl: "", memeCima: "", memeBaixo: "", textos: "" };
+const NOVA_FOTO = () => ({ img: "", nome: "" });
+const NOVA_PERGUNTA = { tipo: "botoes", opcoes: [], certa: 0, emoji: "💘", pergunta: "", certo: "Sim", errado: "Não", truque: "aleatorio", meme: "aleatorio", memeUrl: "", memeCima: "", memeBaixo: "", textos: "" };
 
 /* =================== UTILIDADES =================== */
 const $ = (id) => document.getElementById(id);
@@ -341,14 +400,45 @@ function limparConfig(c) {
     mensagemInicial: s(base.mensagemInicial, 300),
     mensagemFinal: s(base.mensagemFinal, 800),
     imagemFinal: s(base.imagemFinal, 500),
-    perguntas: perguntas.filter(p => p && typeof p === "object").map(p => ({
+    perguntas: perguntas.filter(p => p && typeof p === "object").map(p => {
+      const opcoes = (Array.isArray(p.opcoes) ? p.opcoes.slice(0, 6) : []).map(o => ({ img: imagemValida(o?.img), nome: s(o?.nome, 40) }));
+      return {
+      tipo: p.tipo === "fotos" ? "fotos" : "botoes",
+      opcoes, certa: Math.max(0, Math.min(opcoes.length - 1, parseInt(p.certa) || 0)),
       emoji: s(p.emoji, 500), pergunta: s(p.pergunta, 200),
       certo: s(p.certo, 40), errado: s(p.errado, 40),
       truque: TRUQUES.some(t => t[0] === p.truque) ? p.truque : "fugir",
       meme: ["aleatorio", "url", "nenhum"].includes(p.meme) || MEME_POR_ID[p.meme] ? p.meme : "aleatorio",
       memeUrl: s(p.memeUrl, 500), memeCima: s(p.memeCima, 60), memeBaixo: s(p.memeBaixo, 60), textos: s(p.textos, 400),
-    })),
+    }; }),
   };
+}
+
+/* foto enviada (data:) ou link https; qualquer outra coisa vira vazio */
+function imagemValida(v) {
+  const t = String(v || "").trim();
+  if (ehLink(t) && t.length <= 500) return t;
+  if (/^data:image\/(jpeg|png|webp|gif|svg\+xml);base64,[A-Za-z0-9+/=]+$/.test(t) && t.length <= 120000) return t;
+  return "";
+}
+
+/* reduz a foto enviada pra caber no link: recorte quadrado de 240px */
+function comprimirFoto(arquivo) {
+  return new Promise((ok, falha) => {
+    const url = URL.createObjectURL(arquivo);
+    const img = new Image();
+    img.onload = () => {
+      const lado = Math.min(img.naturalWidth, img.naturalHeight);
+      const c = document.createElement("canvas"); c.width = c.height = 240;
+      c.getContext("2d").drawImage(img, (img.naturalWidth - lado) / 2, (img.naturalHeight - lado) / 2, lado, lado, 0, 0, 240, 240);
+      URL.revokeObjectURL(url);
+      let d = c.toDataURL("image/webp", 0.62);
+      if (!d.startsWith("data:image/webp")) d = c.toDataURL("image/jpeg", 0.72);
+      ok(d);
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); falha(); };
+    img.src = url;
+  });
 }
 
 /* ---- link: o quiz inteiro vai compactado no endereço (#q=...) ---- */
@@ -405,7 +495,7 @@ function memeElemento(q) {
 /* =================== QUIZ =================== */
 const card = $("card");
 const palco = $("palco");
-let CONFIG = null, indice = 0, errosTotais = 0;
+let CONFIG = null, indice = 0, errosTotais = 0, ultimaTroca = 0;
 
 const dicas = {
   fugir:       ["Ei! Volta aqui 😂", "Tá difícil né? 😏", "Desiste, ele não para 🏃", "Hihi 🙈"],
@@ -468,7 +558,8 @@ function mostrarPergunta() {
   const prog = el("div", "progresso");
   CONFIG.perguntas.forEach((_, i) => prog.append(el("span", i < indice ? "feito" : i === indice ? "atual" : "")));
 
-  const dica = el("p", "dica", " ");
+  const dica = el("p", "dica", "\u00a0");
+  if (q.tipo === "fotos" && q.opcoes.some(o => o.img)) return perguntaComFotos(q, prog, dica);
   const botoes = el("div", "botoes");
   const certo = el("button", "btn certo", q.certo || "Sim");
   const errado = el("button", "btn errado", q.errado || "Não");
@@ -478,9 +569,40 @@ function mostrarPergunta() {
   const caixa = visual(q.emoji, "💘");
   card.append(prog, caixa, el("h1", "", q.pergunta || "..."), dica, botoes);
 
-  const truque = q.truque === "aleatorio" ? sortear(NOMES_TRUQUES) : q.truque;
-  const ctx = { q, certo, errado, botoes, dica, caixa, tentativas: 0, ultimoMeme: 0 };
+  const truque = q.truque === "aleatorio" ? sortearTruque("botoes") : q.truque;
+  const ctx = { q, certo, errado, botoes, dica, caixa, tentativas: 0, ultimoMeme: 0,
+    nomeErrado: q.errado || "Não", nomeCerto: q.certo || "Sim" };
   (truques[truque] || truques.fugir)(ctx);
+}
+
+function perguntaComFotos(q, prog, dica) {
+  const opcoes = q.opcoes.map((o, j) => ({ ...o, certa: j === q.certa })).filter(o => o.img);
+  if (!opcoes.some(o => o.certa)) opcoes[0].certa = true;
+  opcoes.sort(() => Math.random() - .5);
+  const grade = el("div", "fotos");
+  const n = opcoes.length;
+  grade.style.setProperty("--cols", n <= 4 ? 2 : 3);
+  grade.style.setProperty("--larg", n <= 4 ? "46vh" : "52vh");
+  let certo = null;
+  const azulejos = opcoes.map(o => {
+    const b = el("button", "foto-op"); b.type = "button";
+    const img = document.createElement("img"); img.src = o.img; img.alt = o.nome || "foto"; img.draggable = false;
+    b.append(img);
+    if (o.nome) b.append(el("span", "nome", o.nome));
+    if (o.certa) { certo = b; b.onclick = acertou; }
+    grade.append(b);
+    return { b, o };
+  });
+  const caixa = visual(q.emoji, "🤔");
+  caixa.classList.add("pequeno");
+  card.append(prog, caixa, el("h1", "", q.pergunta || "..."), dica, grade);
+  const certoInfo = opcoes.find(o => o.certa);
+  azulejos.filter(a => !a.o.certa).forEach(({ b, o }) => {
+    const truque = q.truque === "aleatorio" ? sortearTruque("fotos") : q.truque;
+    const ctx = { q, certo, errado: b, botoes: grade, dica, caixa, tentativas: 0, ultimoMeme: 0, foto: true,
+      nomeErrado: o.nome || "essa foto", nomeCerto: certoInfo.nome || "a foto certa", imgCerta: certoInfo.img };
+    (truques[truque] || truques.fugir)(ctx);
+  });
 }
 
 function falar(ctx, lista) { ctx.dica.textContent = lista[(ctx.tentativas - 1) % lista.length]; }
@@ -525,6 +647,7 @@ function soltarNoPalco(botao) {
   botao.replaceWith(marcador);
   botao.style.left = r.left + "px";
   botao.style.top = r.top + "px";
+  botao.style.width = r.width + "px";
   palco.append(botao);
 }
 
@@ -587,15 +710,15 @@ const truques = {
   },
 
   trocar(ctx) {
-    const { certo, errado, botoes } = ctx;
-    certo.onclick = () => { if (Date.now() - (ctx.trocouEm || 0) > 400) acertou(); };
+    const { certo, errado } = ctx;
+    certo.onclick = () => { if (Date.now() - ultimaTroca > 400) acertou(); };
     errado.addEventListener("pointerdown", (e) => {
       e.preventDefault();
-      ctx.trocouEm = Date.now();
+      ultimaTroca = Date.now();
       errou(ctx);
       falar(ctx, dicas.trocar);
-      if (errado.nextElementSibling === certo) botoes.insertBefore(certo, errado);
-      else botoes.insertBefore(errado, certo);
+      const marca = document.createComment("");
+      errado.replaceWith(marca); certo.replaceWith(errado); marca.replaceWith(certo);
       tremer(certo);
     });
     errado.addEventListener("click", (e) => e.preventDefault());
@@ -652,7 +775,7 @@ const truques = {
         j.caixa.replaceChildren(
           el("h2", "", "❌ Verificação falhou"),
           el("p", "", "O amor da sua vida não estava em nenhuma imagem… porque ele tá do outro lado da tela esperando você responder certo 😌"),
-          el("p", "", "Robôs sem coração não podem responder “" + (ctx.q.errado || "Não") + "”."),
+          el("p", "", "Robôs sem coração não podem responder “" + ctx.nomeErrado + "”."),
         );
         const ok = el("button", "btn certo", "Tá bom 🙄");
         ok.onclick = () => { j.fechar(); errado.classList.add("sumir"); setTimeout(() => errado.remove(), 400); ctx.dica.textContent = "Opção bloqueada pelo sistema anti-robô 🤖"; };
@@ -677,7 +800,7 @@ const truques = {
         const t = campo.value.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "");
         if (t.includes("teamo")) {
           j.fechar();
-          ctx.dica.textContent = "Senha correta! Resposta trocada para “" + (q.certo || "Sim") + "” 😘";
+          ctx.dica.textContent = "Senha correta! Resposta trocada para “" + ctx.nomeCerto + "” 😘";
           setTimeout(acertou, 900);
           return;
         }
@@ -688,7 +811,7 @@ const truques = {
       entrar.onclick = tentar;
       campo.onkeydown = (e) => { if (e.key === "Enter") tentar(); };
       desistir.onclick = () => { j.fechar(); ctx.dica.textContent = "Sem senha, sem resposta errada 😌"; };
-      j.caixa.append(el("h2", "", "🔒 Resposta protegida"), el("p", "", "Pra responder “" + (q.errado || "Não") + "”, digite a senha:"), campo, msg, entrar, desistir);
+      j.caixa.append(el("h2", "", "🔒 Resposta protegida"), el("p", "", "Pra escolher “" + ctx.nomeErrado + "”, digite a senha:"), campo, msg, entrar, desistir);
       setTimeout(() => campo.focus(), 50);
     };
   },
@@ -720,8 +843,8 @@ const truques = {
         j.caixa.append(ok);
       };
       aceitar.onclick = () => fim("A cláusula 6 foi ativada automaticamente. Contrato cancelado, e agora você me deve um beijo 😘");
-      recusar.onclick = () => fim("Sem aceitar os termos não dá pra responder “" + (q.errado || "Não") + "”. Que pena 🤷");
-      j.caixa.append(el("h2", "", "📜 Termos e condições"), el("p", "", "Para responder “" + (q.errado || "Não") + "”, leia com atenção:"), lista, marca, aceitar, recusar);
+      recusar.onclick = () => fim("Sem aceitar os termos não dá pra escolher “" + ctx.nomeErrado + "”. Que pena 🤷");
+      j.caixa.append(el("h2", "", "📜 Termos e condições"), el("p", "", "Para escolher “" + ctx.nomeErrado + "”, leia com atenção:"), lista, marca, aceitar, recusar);
     };
   },
 
@@ -859,6 +982,64 @@ const truques = {
   },
 };
 
+/* ---------- truques das perguntas com fotos ---------- */
+Object.assign(truques, {
+  /* 🔄 a foto vira e aparece a foto certa */
+  virarVoce(ctx) {
+    const { errado } = ctx;
+    errado.onclick = () => {
+      if (errado.dataset.virou) return acertou();
+      errou(ctx);
+      errado.classList.add("virando");
+      setTimeout(() => {
+        const img = errado.querySelector("img"); img.src = ctx.imgCerta;
+        const nome = errado.querySelector(".nome") || errado.appendChild(el("span", "nome"));
+        nome.textContent = ctx.nomeCerto;
+        errado.dataset.virou = "1";
+        errado.classList.remove("virando");
+        ctx.dica.textContent = "Olha melhor... era " + ctx.nomeCerto + " o tempo todo 😎";
+      }, 260);
+    };
+  },
+
+  /* ❌ carimbo de reprovado */
+  carimbo(ctx) {
+    const { errado } = ctx;
+    const textos = ["REPROVADO", "NEM PENSAR", "ERRADO", "JAMAIS"];
+    errado.onclick = () => {
+      errou(ctx);
+      errado.append(el("div", "carimbo", sortear(textos)));
+      errado.classList.add("reprovada");
+      tremer(errado);
+      ctx.dica.textContent = sortear(["Reprovado pela comissão julgadora ⚖️", "Opção bloqueada pelo namorado 🚫", "Essa não vale 🙅"]);
+    };
+  },
+
+  /* 🤡 adesivos de palhaço; no terceiro toque a foto cai */
+  zoar(ctx) {
+    const { errado } = ctx;
+    const adesivos = ["🤡", "🥸", "👃", "💩", "🐷", "🦷", "😵‍💫", "🎈"];
+    errado.onclick = () => {
+      errou(ctx);
+      if (ctx.tentativas >= 3) {
+        soltarNoPalco(errado);
+        errado.classList.add("cair");
+        ctx.dica.textContent = "Tchau, " + ctx.nomeErrado + " 👋";
+        setTimeout(() => errado.remove(), 1100);
+        return;
+      }
+      for (let i = 0; i < 2; i++) {
+        const a = el("span", "adesivo", sortear(adesivos));
+        a.style.left = 8 + Math.random() * 60 + "%"; a.style.top = 6 + Math.random() * 55 + "%";
+        a.style.transform = `rotate(${Math.random() * 50 - 25}deg)`;
+        errado.append(a);
+      }
+      tremer(errado);
+      ctx.dica.textContent = ctx.tentativas === 1 ? "Hmm, melhorou um pouco 🤡" : "Ainda acha que é o mais bonito? 🤨";
+    };
+  },
+});
+
 /* janelinha por cima do cartão (fecha sozinha quando muda de pergunta) */
 function janela() {
   const fundo = el("div", "fundo");
@@ -931,7 +1112,7 @@ const LISTA_MEMES = [
 function desenharLista() {
   const total = estado.perguntas.length;
   $("lista").innerHTML = estado.perguntas.map((p, i) => `
-    <div class="q" data-i="${i}" data-truque="${esc(p.truque)}" data-meme="${esc(p.meme)}">
+    <div class="q" data-i="${i}" data-tipo="${p.tipo}" data-truque="${esc(p.truque)}" data-meme="${esc(p.meme)}">
       <div class="q-topo">
         <strong>Pergunta ${i + 1}</strong>
         <div class="acoes">
@@ -941,11 +1122,28 @@ function desenharLista() {
         </div>
       </div>
       <div class="grade">
-        <label class="cheio">Pergunta <input data-campo="pergunta" maxlength="200" value="${esc(p.pergunta)}" placeholder="Ex.: Você me acha engraçado?"></label>
-        <label>✅ Resposta certa <input data-campo="certo" maxlength="40" value="${esc(p.certo)}"></label>
-        <label>❌ Resposta errada <input data-campo="errado" maxlength="40" value="${esc(p.errado)}"></label>
-        <label>Emoji ou link de imagem <input data-campo="emoji" maxlength="500" value="${esc(p.emoji)}"></label>
-        <label>Pegadinha do botão errado <select data-campo="truque">${opcoes(TRUQUES, p.truque)}</select></label>
+        <label class="cheio">Tipo de pergunta <select data-campo="tipo">${opcoes([["botoes", "🔘 Dois botões (resposta certa e errada)"], ["fotos", "🖼️ Fotos (ela escolhe uma)"]], p.tipo)}</select></label>
+        <label class="cheio">Pergunta <input data-campo="pergunta" maxlength="200" value="${esc(p.pergunta)}" placeholder="${p.tipo === "fotos" ? "Ex.: Quem é o mais bonito?" : "Ex.: Você me acha engraçado?"}"></label>
+        <label class="so-botoes">✅ Resposta certa <input data-campo="certo" maxlength="40" value="${esc(p.certo)}"></label>
+        <label class="so-botoes">❌ Resposta errada <input data-campo="errado" maxlength="40" value="${esc(p.errado)}"></label>
+        <div class="cheio so-fotos opcoes-foto">
+          ${p.opcoes.map((o, j) => `
+          <div class="op${p.certa === j ? " certa" : ""}" data-j="${j}">
+            <div class="thumb">${o.img ? `<img src="${esc(o.img)}" alt="">` : "📷"}</div>
+            <div class="op-campos">
+              <input data-op="nome" maxlength="40" value="${esc(o.nome)}" placeholder="Nome (opcional)">
+              <div class="linha-meme">
+                <label class="btn leve upload">📷 Enviar<input type="file" accept="image/*" data-op="arquivo"></label>
+                <input data-op="img" maxlength="500" value="${o.img.startsWith("data:") ? "" : esc(o.img)}" placeholder="ou cole o link">
+              </div>
+              <label class="marcar-certa"><input type="radio" name="certa-${i}" data-op="certa" ${p.certa === j ? "checked" : ""}> ✅ Essa é a resposta certa</label>
+            </div>
+            <button class="mini" type="button" data-acao="tirarFoto" aria-label="Tirar essa foto">✕</button>
+          </div>`).join("")}
+          ${p.opcoes.length < 6 ? `<button class="btn leve add" type="button" data-acao="addFoto">+ Adicionar foto</button>` : ""}
+        </div>
+        <label>Emoji ou link de imagem <small>(fica em cima da pergunta)</small> <input data-campo="emoji" maxlength="500" value="${esc(p.emoji)}"></label>
+        <label>Pegadinha ${p.tipo === "fotos" ? "das fotos erradas" : "do botão errado"} <select data-campo="truque">${opcoes(truquesDo(p.tipo), p.truque)}</select></label>
         <label class="cheio so-texto">Textos que o botão vai mostrando <small>(um por linha; o último vira a resposta certa)</small>
           <textarea data-campo="textos" maxlength="400" placeholder="Tem certeza?&#10;Pensa bem...&#10;Sim 💖">${esc(p.textos)}</textarea></label>
         <label class="cheio">Meme quando ela errar
@@ -987,11 +1185,17 @@ function ligarEditor() {
 
   const lista = $("lista");
   lista.addEventListener("input", (e) => {
-    const campo = e.target.dataset.campo;
     const box = e.target.closest(".q");
+    if (box && e.target.dataset.op) return mexerFoto(e, box);
+    const campo = e.target.dataset.campo;
     if (!campo || !box) return;
     const p = estado.perguntas[+box.dataset.i];
     p[campo] = e.target.value;
+    if (campo === "tipo") {
+      if (p.tipo === "fotos" && p.opcoes.length < 2) p.opcoes = [NOVA_FOTO(), NOVA_FOTO()];
+      if (!truquesDo(p.tipo).some(t => t[0] === p.truque)) p.truque = "aleatorio";
+      salvar(); return desenharLista();
+    }
     if (campo === "truque") box.dataset.truque = p.truque;
     if (campo === "meme") box.dataset.meme = p.meme;
     if (campo.startsWith("meme")) atualizarPrevia(box);
@@ -1007,7 +1211,42 @@ function ligarEditor() {
     if (acao === "cima" && i > 0) [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]];
     if (acao === "baixo" && i < ps.length - 1) [ps[i + 1], ps[i]] = [ps[i], ps[i + 1]];
     if (acao === "apagar") ps.splice(i, 1);
+    if (acao === "addFoto" && ps[i].opcoes.length < 6) ps[i].opcoes.push(NOVA_FOTO());
+    if (acao === "tirarFoto") {
+      const j = +b.closest(".op").dataset.j;
+      ps[i].opcoes.splice(j, 1);
+      if (ps[i].certa >= j && ps[i].certa > 0) ps[i].certa--;
+    }
     salvar(); desenharLista();
+  });
+
+  async function mexerFoto(e, box) {
+    if (e.type === "input" && e.target.type === "file") return;   // tratado no "change"
+    const p = estado.perguntas[+box.dataset.i];
+    const linha = e.target.closest(".op");
+    const j = +linha.dataset.j, o = p.opcoes[j], op = e.target.dataset.op;
+    const mostrar = (src) => { linha.querySelector(".thumb").innerHTML = src ? `<img src="${esc(src)}" alt="">` : "📷"; };
+    if (op === "nome") o.nome = e.target.value;
+    if (op === "img") { o.img = e.target.value.trim(); mostrar(ehLink(o.img) ? o.img : ""); }
+    if (op === "certa") {
+      p.certa = j;
+      box.querySelectorAll(".op").forEach(x => x.classList.toggle("certa", +x.dataset.j === j));
+    }
+    if (op === "arquivo") {
+      const arq = e.target.files?.[0];
+      if (!arq) return;
+      linha.querySelector(".thumb").textContent = "⏳";
+      try {
+        o.img = await comprimirFoto(arq);
+        mostrar(o.img);
+        linha.querySelector('[data-op="img"]').value = "";
+      } catch (err) { linha.querySelector(".thumb").textContent = "⚠️"; }
+    }
+    salvar();
+  }
+  lista.addEventListener("change", (e) => {
+    const box = e.target.closest(".q");
+    if (box && e.target.dataset.op === "arquivo") mexerFoto(e, box);
   });
 
   $("addPergunta").onclick = () => {
@@ -1038,8 +1277,11 @@ function ligarEditor() {
     const link = location.href.split("#")[0] + "#q=" + await codificar(limparConfig(estado));
     $("linkGerado").value = link;
     const hospedado = location.protocol === "https:" && !/claude\.ai|claudeusercontent/.test(location.host);
+    const grande = link.length > 30000
+      ? ` Atenção: o link ficou grande (${Math.round(link.length / 1000)} mil caracteres) por causa das fotos enviadas. Se não couber na mensagem, use link de imagem no lugar de algumas fotos.`
+      : "";
     $("avisoLink").textContent = hospedado
-      ? "O quiz inteiro vai dentro do link. Se mudar alguma coisa, gere o link de novo antes de mandar."
+      ? "O quiz inteiro vai dentro do link, fotos incluídas. Se mudar alguma coisa, gere o link de novo antes de mandar." + grande
       : "Esse link só funciona com o site hospedado na internet (GitHub Pages, Netlify…). Por aqui, use o botão Testar pra ver como fica.";
     $("painelLink").hidden = false;
     $("painelLink").scrollIntoView({ behavior: "smooth", block: "center" });
