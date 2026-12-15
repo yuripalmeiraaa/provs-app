@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Uma pergunta pra você 💌</title>
+<meta name="claude:search" content="Um site romântico e brincalhão com perguntas de sim ou não para a namorada. Cada pergunta tem dois botões, e o botão da resposta errada foge, encolhe, muda de texto, troca de lugar, dá erro ou se multiplica. No final aparece uma chuva de corações e uma mensagem de amor. Estilo quiz de pedido de namoro, cartão interativo.">
+<style>
+  :root {
+    --rosa: #ff4d8d;
+    --rosa-escuro: #d6336c;
+    --rosa-claro: #ffe3ee;
+    --texto: #4a1730;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0; height: 100%; overflow: hidden;
+    font-family: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: var(--texto);
+    background: linear-gradient(160deg, #ffd6e7 0%, #ffeef5 45%, #f3d9ff 100%);
+    touch-action: manipulation;
+    user-select: none; -webkit-user-select: none;
+  }
+  body { display: grid; place-items: center; padding: 20px; }
+
+  .card {
+    position: relative; z-index: 1;
+    width: 100%; max-width: 420px;
+    background: rgba(255,255,255,.85);
+    backdrop-filter: blur(6px);
+    border-radius: 28px;
+    padding: 32px 24px 28px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(214, 51, 108, .25);
+  }
+  .card.entrar { animation: entrar .45s cubic-bezier(.2,.9,.3,1.3); }
+  @keyframes entrar { from { opacity: 0; transform: translateY(24px) scale(.95); } }
+
+  .progresso { display: flex; justify-content: center; gap: 6px; margin-bottom: 18px; }
+  .progresso span { width: 8px; height: 8px; border-radius: 50%; background: #f5c2d6; transition: .3s; }
+  .progresso span.feito { background: var(--rosa); }
+  .progresso span.atual { background: var(--rosa); width: 22px; border-radius: 6px; }
+
+  .emoji { font-size: 64px; line-height: 1; margin-bottom: 12px; display: inline-block; animation: pulo 2s ease-in-out infinite; }
+  @keyframes pulo { 50% { transform: translateY(-6px) rotate(-4deg); } }
+
+  h1 { font-size: 24px; margin: 0 0 8px; line-height: 1.25; }
+  .dica { min-height: 22px; font-size: 15px; color: var(--rosa-escuro); margin: 6px 0 18px; transition: opacity .2s; }
+
+  .botoes { display: flex; justify-content: center; align-items: center; gap: 16px; flex-wrap: wrap; min-height: 70px; }
+
+  .btn {
+    font: inherit; font-weight: 700; font-size: 18px;
+    border: none; border-radius: 999px;
+    padding: 14px 28px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: transform .25s cubic-bezier(.2,.9,.3,1.4), background .2s, opacity .3s, left .3s ease, top .3s ease;
+    transform: scale(var(--s, 1));
+  }
+  .btn.certo { background: var(--rosa); color: #fff; box-shadow: 0 6px 18px rgba(255, 77, 141, .45); }
+  .btn.certo:active { transform: scale(calc(var(--s, 1) * .94)); }
+  .btn.errado { background: #fff; color: var(--rosa-escuro); border: 2px solid #f5c2d6; }
+
+  /* camada onde os botões "fugitivos" vivem */
+  #palco { position: fixed; inset: 0; pointer-events: none; z-index: 5; }
+  #palco > * { pointer-events: auto; position: fixed; }
+
+  .tremer { animation: tremer .4s; }
+  @keyframes tremer { 20%,60% { transform: translateX(-8px) scale(var(--s,1)); } 40%,80% { transform: translateX(8px) scale(var(--s,1)); } }
+
+  .cair { animation: cair 1.1s cubic-bezier(.5,0,.9,.4) forwards; }
+  @keyframes cair { 15% { transform: rotate(-12deg); } to { transform: translateY(110vh) rotate(160deg); } }
+
+  .sumir { animation: sumir .4s forwards; }
+  @keyframes sumir { to { transform: scale(0) rotate(90deg); opacity: 0; } }
+
+  .brotar { animation: brotar .35s cubic-bezier(.2,.9,.3,1.5); }
+  @keyframes brotar { from { transform: scale(0); } }
+
+  .spinner { display: inline-block; width: 14px; height: 14px; border: 3px solid #f5c2d6; border-top-color: var(--rosa); border-radius: 50%; animation: girar .7s linear infinite; vertical-align: -2px; margin-right: 6px; }
+  @keyframes girar { to { transform: rotate(360deg); } }
+
+  /* final */
+  .final h1 { font-size: 30px; }
+  .final p { font-size: 17px; line-height: 1.5; margin: 10px 0; }
+  .final .assinatura { font-style: italic; color: var(--rosa-escuro); margin-top: 16px; }
+  .final .contador { font-size: 14px; opacity: .75; }
+  .final .btn { margin-top: 18px; }
+
+  .coracao { position: fixed; top: -40px; pointer-events: none; z-index: 0; animation: chover linear forwards; }
+  @keyframes chover { to { transform: translateY(115vh) rotate(var(--r)); } }
+
+  .inicio .btn { margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<div id="card" class="card"></div>
+<div id="palco"></div>
+
+<script>
+/* =========================================================
+   ✏️  EDITE AQUI — é só trocar os textos
+   Truques disponíveis para o botão errado:
+     "fugir"      → o botão foge quando ela tenta tocar
+     "encolher"   → o errado diminui e o certo cresce
+     "mudarTexto" → o errado vai mudando de texto até virar "Sim"
+     "trocar"     → os botões trocam de lugar
+     "multiplicar"→ aparecem vários botões certos pela tela
+     "carregando" → finge processar, dá erro e o botão cai
+   ========================================================= */
+const CONFIG = {
+  nomeDela: "Amor",
+  seuNome: "Seu namorado",
+  mensagemFinal: "Você acertou todas (mesmo tentando errar 😏). Obrigado por ser essa pessoa incrível na minha vida. Eu te amo muito! ❤️",
+
+  perguntas: [
+    { emoji: "🥺", pergunta: "Você me ama?",                         certo: "Sim 💖",        errado: "Não",      truque: "fugir" },
+    { emoji: "😎", pergunta: "Quem é o namorado mais lindo do mundo?", certo: "Você, claro 😍", errado: "Outro",    truque: "encolher" },
+    { emoji: "🍕", pergunta: "Topa sair comigo esse fim de semana?",   certo: "Topo!",         errado: "Não",      truque: "mudarTexto",
+      textosErrados: ["Tem certeza? 🤨", "Pensa bem...", "Última chance!", "Vou chorar 😢", "Sim 💖"] },
+    { emoji: "🤔", pergunta: "Quem tem sempre razão?",                 certo: "Você, amor",    errado: "Eu",       truque: "trocar" },
+    { emoji: "💯", pergunta: "Que nota você dá pro nosso namoro?",     certo: "10 ✨",          errado: "9",        truque: "carregando" },
+    { emoji: "💍", pergunta: "Vai ficar comigo pra sempre?",           certo: "Pra sempre 💞", errado: "Não sei",  truque: "multiplicar" },
+  ],
+};
+/* ========================================================= */
+
+const card = document.getElementById("card");
+const palco = document.getElementById("palco");
+let indice = 0;
+let errosTotais = 0;
+
+const dicas = {
+  fugir:       ["Ei! Volta aqui 😂", "Tá difícil né? 😏", "Desiste, ele não para 🏃", "Hihi 🙈"],
+  encolher:    ["Hmm, acho que não 🤨", "Tá ficando pequenininho...", "Olha o outro botão 👀", "Quase sumindo!"],
+  trocar:      ["Ops, trocou de lugar 😏", "Mira melhor, amor 🎯", "Hehe 🙃"],
+  multiplicar: ["Resposta errada não existe 😌", "Escolhe um, qualquer um 😘", "Mais opções pra você! 💕"],
+};
+
+function el(tag, cls, html) {
+  const e = document.createElement(tag);
+  if (cls) e.className = cls;
+  if (html !== undefined) e.innerHTML = html;
+  return e;
+}
+
+function animarCard() {
+  card.classList.remove("entrar");
+  void card.offsetWidth;
+  card.classList.add("entrar");
+}
+
+function telaInicial() {
+  palco.innerHTML = "";
+  card.innerHTML = "";
+  card.className = "card inicio";
+  animarCard();
+  card.append(
+    el("div", "emoji", "💌"),
+    el("h1", "", `Oi, ${CONFIG.nomeDela}!`),
+    el("p", "dica", "Preparei umas perguntinhas pra você.<br>Responda com sinceridade 😇"),
+  );
+  const b = el("button", "btn certo", "Começar");
+  b.onclick = () => { indice = 0; errosTotais = 0; mostrarPergunta(); };
+  card.append(b);
+}
+
+function mostrarPergunta() {
+  palco.innerHTML = "";
+  const q = CONFIG.perguntas[indice];
+  card.innerHTML = "";
+  card.className = "card";
+  animarCard();
+
+  const prog = el("div", "progresso");
+  CONFIG.perguntas.forEach((_, i) => {
+    prog.append(el("span", i < indice ? "feito" : i === indice ? "atual" : ""));
+  });
+
+  const dica = el("p", "dica", "&nbsp;");
+  const botoes = el("div", "botoes");
+  const certo = el("button", "btn certo", q.certo);
+  const errado = el("button", "btn errado", q.errado);
+  certo.onclick = acertou;
+
+  // ordem aleatória pra ela não decorar
+  if (Math.random() < 0.5) botoes.append(certo, errado); else botoes.append(errado, certo);
+
+  card.append(prog, el("div", "emoji", q.emoji), el("h1", "", q.pergunta), dica, botoes);
+
+  const ctx = { q, certo, errado, botoes, dica, tentativas: 0 };
+  (truques[q.truque] || truques.fugir)(ctx);
+}
+
+function falar(ctx, lista) {
+  ctx.dica.textContent = lista[ctx.tentativas % lista.length];
+}
+
+function errou(ctx) {
+  ctx.tentativas++;
+  errosTotais++;
+  if (navigator.vibrate) navigator.vibrate(30);
+}
+
+function acertou() {
+  palco.innerHTML = "";
+  chuvaDeCoracoes(12);
+  indice++;
+  setTimeout(indice < CONFIG.perguntas.length ? mostrarPergunta : telaFinal, 350);
+}
+
+/* ---------- posição aleatória que não fica embaixo do dedo ---------- */
+function posicaoLivre(w, h, longeDe) {
+  const m = 12;
+  const vw = window.innerWidth, vh = window.innerHeight;
+  let melhor = null;
+  for (let i = 0; i < 30; i++) {
+    const x = m + Math.random() * Math.max(1, vw - w - 2 * m);
+    const y = m + Math.random() * Math.max(1, vh - h - 2 * m);
+    const dx = x + w / 2 - longeDe.x, dy = y + h / 2 - longeDe.y;
+    const d = Math.hypot(dx, dy);
+    if (!melhor || d > melhor.d) melhor = { x, y, d };
+    if (d > 160) break;
+  }
+  return melhor;
+}
+
+function soltarNoPalco(botao) {
+  if (botao.parentElement === palco) return;
+  const r = botao.getBoundingClientRect();
+  const marcador = el("span");
+  marcador.style.cssText = `display:inline-block;width:${r.width}px;height:${r.height}px`;
+  botao.replaceWith(marcador);   // mantém o layout no lugar
+  botao.style.left = r.left + "px";
+  botao.style.top = r.top + "px";
+  palco.append(botao);
+}
+
+/* ======================= TRUQUES ======================= */
+const truques = {
+
+  fugir(ctx) {
+    const { errado } = ctx;
+    const fugir = (e) => {
+      e.preventDefault();
+      errou(ctx);
+      falar(ctx, dicas.fugir);
+      soltarNoPalco(errado);
+      const r = errado.getBoundingClientRect();
+      const px = e.clientX ?? r.left + r.width / 2;
+      const py = e.clientY ?? r.top + r.height / 2;
+      requestAnimationFrame(() => {
+        const p = posicaoLivre(r.width, r.height, { x: px, y: py });
+        errado.style.left = p.x + "px";
+        errado.style.top = p.y + "px";
+      });
+    };
+    errado.addEventListener("pointerenter", (e) => { if (e.pointerType === "mouse") fugir(e); });
+    errado.addEventListener("pointerdown", fugir);
+    errado.addEventListener("click", fugir);
+  },
+
+  encolher(ctx) {
+    const { certo, errado } = ctx;
+    errado.onclick = () => {
+      errou(ctx);
+      falar(ctx, dicas.encolher);
+      const n = ctx.tentativas;
+      errado.style.setProperty("--s", Math.max(0.2, 1 - n * 0.2));
+      certo.style.setProperty("--s", Math.min(1.8, 1 + n * 0.18));
+      if (n >= 5) {
+        errado.classList.add("sumir");
+        ctx.dica.textContent = "Pronto, agora só sobrou a resposta certa 😌";
+        setTimeout(() => errado.remove(), 400);
+      }
+    };
+  },
+
+  mudarTexto(ctx) {
+    const { errado, q } = ctx;
+    const textos = q.textosErrados || ["Tem certeza?", "Pensa bem...", "Sim 💖"];
+    errado.onclick = () => {
+      if (errado.classList.contains("certo")) return acertou();
+      errou(ctx);
+      const t = textos[Math.min(ctx.tentativas - 1, textos.length - 1)];
+      errado.textContent = t;
+      errado.classList.remove("tremer"); void errado.offsetWidth; errado.classList.add("tremer");
+      if (ctx.tentativas >= textos.length) {
+        errado.classList.replace("errado", "certo");
+        ctx.dica.textContent = "Viu? Até o botão concorda 🥰";
+      }
+    };
+  },
+
+  trocar(ctx) {
+    const { certo, errado, botoes } = ctx;
+    certo.onclick = () => { if (Date.now() - ctx.trocouEm > 400) acertou(); };
+    const trocar = (e) => {
+      e.preventDefault();
+      ctx.trocouEm = Date.now();
+      errou(ctx);
+      falar(ctx, dicas.trocar);
+      // troca a ordem: o dedo cai no botão certo
+      if (errado.nextElementSibling === certo) botoes.insertBefore(certo, errado);
+      else botoes.insertBefore(errado, certo);
+      certo.classList.remove("tremer"); void certo.offsetWidth; certo.classList.add("tremer");
+    };
+    errado.addEventListener("pointerdown", trocar);
+    errado.addEventListener("click", (e) => e.preventDefault());
+  },
+
+  carregando(ctx) {
+    const { errado } = ctx;
+    errado.onclick = () => {
+      if (errado.disabled) return;
+      errou(ctx);
+      errado.disabled = true;
+      errado.innerHTML = '<span class="spinner"></span>Processando...';
+      ctx.dica.textContent = "Analisando sua resposta... 🧐";
+      setTimeout(() => {
+        errado.textContent = "Erro 404 🚫";
+        ctx.dica.textContent = "Resposta não encontrada no sistema 🤷";
+      }, 1600);
+      setTimeout(() => {
+        soltarNoPalco(errado);
+        errado.classList.add("cair");
+        ctx.dica.textContent = "Ops, o botão quebrou. Que pena 😇";
+      }, 2800);
+      setTimeout(() => errado.remove(), 4000);
+    };
+  },
+
+  multiplicar(ctx) {
+    const { errado, q } = ctx;
+    errado.onclick = (e) => {
+      errou(ctx);
+      falar(ctx, dicas.multiplicar);
+      for (let i = 0; i < 5; i++) {
+        const clone = el("button", "btn certo brotar", q.certo);
+        palco.append(clone);
+        const r = clone.getBoundingClientRect();
+        clone.style.left = Math.random() * (window.innerWidth - r.width - 24) + 12 + "px";
+        clone.style.top = Math.random() * (window.innerHeight - r.height - 24) + 12 + "px";
+        clone.onclick = acertou;
+      }
+      if (ctx.tentativas >= 3) {
+        errado.textContent = q.certo;
+        errado.classList.replace("errado", "certo");
+        errado.onclick = acertou;
+      }
+    };
+  },
+};
+
+/* ======================= FINAL ======================= */
+function telaFinal() {
+  palco.innerHTML = "";
+  card.innerHTML = "";
+  card.className = "card final";
+  animarCard();
+  card.append(
+    el("div", "emoji", "💖"),
+    el("h1", "", `Eu sabia, ${CONFIG.nomeDela}!`),
+    el("p", "", CONFIG.mensagemFinal),
+  );
+  if (errosTotais > 0) {
+    card.append(el("p", "contador",
+      `(Você tentou responder errado ${errosTotais} ${errosTotais === 1 ? "vez" : "vezes"}, mas eu te perdoo 😘)`));
+  } else {
+    card.append(el("p", "contador", "(Não errou nenhuma! Nota 1000 💯)"));
+  }
+  card.append(el("p", "assinatura", `— ${CONFIG.seuNome}`));
+  const b = el("button", "btn certo", "Responder de novo 🔁");
+  b.onclick = telaInicial;
+  card.append(b);
+
+  chuvaDeCoracoes(40);
+  const intervalo = setInterval(() => {
+    if (!card.classList.contains("final")) return clearInterval(intervalo);
+    chuvaDeCoracoes(4);
+  }, 900);
+}
+
+function chuvaDeCoracoes(qtd) {
+  const tipos = ["❤️", "💖", "💕", "💗", "💘", "🌸"];
+  for (let i = 0; i < qtd; i++) {
+    const c = el("span", "coracao", tipos[Math.floor(Math.random() * tipos.length)]);
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.fontSize = 16 + Math.random() * 26 + "px";
+    c.style.animationDuration = 2.5 + Math.random() * 3 + "s";
+    c.style.animationDelay = Math.random() * 0.8 + "s";
+    c.style.setProperty("--r", (Math.random() * 360 - 180) + "deg");
+    document.body.append(c);
+    setTimeout(() => c.remove(), 7000);
+  }
+}
+
+telaInicial();
+</script>
+</body>
+</html>
