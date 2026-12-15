@@ -383,10 +383,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<"
 const ehLink = (s) => /^https:\/\/\S+$/i.test(String(s || "").trim());
 const sortear = (lista) => lista[Math.floor(Math.random() * lista.length)];
 const CHAVE = "quiz-namorada-v1";
-/* endereço público do site: o link pra ela sempre aponta pra cá.
-   Hoje: arquivos deste repositório servidos pelo githack (não precisa ativar nada).
-   Se ativar o GitHub Pages, pode trocar por "https://yuripalmeiraaa.github.io/provs-app/". */
-const SITE_PUBLICO = "https://rawcdn.githack.com/yuripalmeiraaa/provs-app/e82e4f5ec54c6120fb366238074e3719abfddbdc/index.html";
+/* endereço público do site (GitHub Pages): o link pra ela sempre aponta pra cá */
+const SITE_PUBLICO = "https://yuripalmeiraaa.github.io/provs-app/";
 
 function el(tag, cls, texto) {
   const e = document.createElement(tag);
