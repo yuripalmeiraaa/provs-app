@@ -4,7 +4,7 @@ Um quiz de perguntas com dois botões. Quando ela tenta clicar na resposta errad
 
 ## Como usar
 1. Abra o site **sem nada depois do `#`**: aparece o editor.
-2. Escreva o nome dela, as mensagens e as perguntas. Para cada pergunta, escolha a pegadinha e o meme (tem 18 memes prontos, ou use o link de qualquer imagem/GIF).
+2. Escreva o nome dela, as mensagens e as perguntas. Para cada pergunta, escolha a pegadinha e o meme (tem 22 memes clássicos da internet com legenda em português, que você pode mudar, ou o link de qualquer imagem/GIF).
 3. Toque em **Testar** pra ver como fica.
 4. Toque em **Gerar link** e mande o link pra ela. O quiz inteiro vai dentro do link, então ela não vê o editor.
 
@@ -12,3 +12,5 @@ O que você escreve fica salvo no seu navegador. Se mudar alguma coisa, gere o l
 
 ## Como publicar
 É um único arquivo HTML, sem dependências. O link só funciona com o site hospedado: GitHub Pages (Settings → Pages), Netlify Drop ou Vercel.
+
+As imagens dos memes ficam na pasta `memes/` e vieram do acervo público de modelos do [memegen](https://github.com/jacebrowning/memegen).

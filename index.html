@@ -98,31 +98,23 @@
   #voltarEditor { position: fixed; left: 12px; bottom: 12px; z-index: 20; }
 
   /* ================= MEMES ================= */
-  #pop {
-    position: fixed; left: 50%; top: 14px; z-index: 30; pointer-events: none;
-    transform: translate(-50%, -140%) rotate(-3deg);
-    transition: transform .35s cubic-bezier(.2,.9,.3,1.3);
+  /* área fixa no topo do cartão: emoji, foto ou meme, sem empurrar os botões */
+  .visual { height: 170px; display: grid; place-items: center; margin-bottom: 12px; }
+  .visual .emoji { margin: 0; }
+  .visual .foto, .visual .meme { max-height: 170px; margin: 0; }
+  .meme { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+  .meme.entrar { animation: memeEntra .35s cubic-bezier(.2,.9,.3,1.4); }
+  @keyframes memeEntra { from { transform: scale(.6) rotate(-6deg); opacity: 0; } }
+  .meme img { display: block; max-width: 100%; max-height: 170px; border-radius: 12px; box-shadow: 0 6px 18px rgba(0,0,0,.18); }
+  .meme .cap {
+    position: absolute; left: 4px; right: 4px; line-height: 1.05;
+    font-family: Anton, Impact, "Arial Black", sans-serif; font-size: 17px;
+    color: #fff; text-transform: uppercase; text-align: center; overflow-wrap: anywhere;
+    text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000, 0 2px 0 #000, 0 -2px 0 #000;
   }
-  #pop.mostrar { transform: translate(-50%, 0) rotate(-3deg); }
-  #pop img { display: block; width: 210px; max-height: 210px; object-fit: cover; border-radius: 10px; border: 4px solid #fff; box-shadow: 0 10px 30px rgba(0,0,0,.3); background: #000; }
-
-  .meme {
-    width: 210px; aspect-ratio: 1; background: #111; color: #fff;
-    border: 4px solid #fff; border-radius: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,.3);
-    display: grid; grid-template-rows: auto 1fr auto; align-items: center;
-    text-align: center; padding: 8px; overflow: hidden;
-    font-family: Anton, Impact, "Arial Black", sans-serif;
-    text-transform: uppercase; letter-spacing: .5px;
-    text-shadow: 2px 2px 0 #000, -2px 2px 0 #000, 2px -2px 0 #000, -2px -2px 0 #000;
-  }
-  .meme .txt { font-size: 21px; line-height: 1.05; }
-  .meme .arte { font-size: 84px; line-height: 1; text-shadow: none; }
-  .meme.drake { grid-template-rows: 1fr 1fr; grid-template-columns: 1fr 1fr; padding: 0; background: #fff; }
-  .meme.drake > div { display: grid; place-items: center; height: 100%; padding: 6px; }
-  .meme.drake .arte { font-size: 54px; background: #ffd23f; }
-  .meme.drake .arte:nth-child(3) { background: #9be564; }
-  .meme.drake .txt { color: #111; text-shadow: none; font-size: 17px; }
+  .meme .cap.cima { top: 6px; }
+  .meme .cap.baixo { bottom: 6px; }
+  .meme .falhou { line-height: 1.3; font-size: 14px; padding: 12px; border: 2px dashed var(--borda); border-radius: 12px; }
 
   /* ================= EDITOR ================= */
   #editor { max-width: 760px; margin: 0 auto; padding: 24px 16px 140px; }
@@ -154,6 +146,9 @@
   .q:not([data-truque="mudarTexto"]) .so-texto { display: none; }
   .q:not([data-meme="url"]) .so-url { display: none; }
   .add { width: 100%; border-style: dashed; }
+  .previa-meme { display: grid; place-items: center; min-height: 60px; padding: 10px; background: var(--rosa-claro); border-radius: 14px; }
+  .previa-meme .meme img { max-height: 150px; }
+  .q[data-meme="nenhum"] .previa-meme, .q[data-meme="nenhum"] .so-legenda { display: none; }
   .barra {
     position: fixed; left: 0; right: 0; bottom: 0; z-index: 10;
     padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
@@ -221,31 +216,35 @@
 <!-- ============ QUIZ ============ -->
 <div id="quiz" hidden><div id="card" class="card"></div></div>
 <div id="palco"></div>
-<div id="pop" aria-live="polite"></div>
 <button class="btn leve" id="voltarEditor" type="button" hidden>✏️ Voltar a editar</button>
 
 <script>
 {
 /* =================== MEMES PRONTOS =================== */
+/* as imagens ficam na pasta memes/ ; cima/baixo = legenda padrão */
 const MEMES = [
-  { id: "tirando",   nome: "🤨 Tá me tirando?",           arte: "🤨", cima: "Tá me tirando?", baixo: "" },
-  { id: "naopode",   nome: "😱 Não pode ser",             arte: "😱", cima: "Não pode ser", baixo: "Ela errou" },
-  { id: "tudobem",   nome: "🐶🔥 Tá tudo bem (não tá)",    arte: "🐶🔥", cima: "Tá tudo bem", baixo: "(não tá)" },
-  { id: "drake",     nome: "🙅‍♂️👉 Drake (certo × errado)", drake: true, a: "🙅‍♂️", ta: "Clicar no certo", b: "😏👉", tb: "Clicar no errado" },
-  { id: "calabreso", nome: "🫠 Calma, calabreso",          arte: "🫠", cima: "Calma,", baixo: "calabreso" },
-  { id: "patrao",    nome: "😤 Aí não, meu patrão",        arte: "😤", cima: "Aí não,", baixo: "meu patrão" },
-  { id: "palhaco",   nome: "🤡 Eu achando que ia acertar", arte: "🤡", cima: "Eu achando", baixo: "que ela ia acertar" },
-  { id: "eoque",     nome: "👁️👄👁️ É o quê?",               arte: "👁️👄👁️", cima: "É o quê?", baixo: "" },
-  { id: "caco",      nome: "🐸☕ Não é da minha conta",     arte: "🐸☕", cima: "Mas isso não é", baixo: "da minha conta" },
-  { id: "rota",      nome: "🧭 Recalculando rota",         arte: "🧭", cima: "Recalculando", baixo: "rota..." },
-  { id: "erro404",   nome: "🧐 Erro 404",                  arte: "🧐", cima: "Erro 404", baixo: "Amor não encontrado" },
-  { id: "chorei",    nome: "😭 Chorei de verdade",         arte: "😭", cima: "Chorei", baixo: "de verdade" },
-  { id: "aceita",    nome: "🗿 Aceita que dói menos",      arte: "🗿", cima: "Aceita", baixo: "que dói menos" },
-  { id: "gato",      nome: "😼 O gato te julgando",        arte: "😼", cima: "Eu te julgando", baixo: "em silêncio" },
-  { id: "serio",     nome: "🙄 Sério que clicou aí?",      arte: "🙄", cima: "Sério mesmo", baixo: "que você clicou aí?" },
-  { id: "coracao",   nome: "💔 Meu coração partiu",        arte: "💔", cima: "Meu coração", baixo: "partiu em 2" },
-  { id: "confia",    nome: "😏 Confia, clica no outro",    arte: "😏", cima: "Confia", baixo: "clica no outro" },
-  { id: "detetive",  nome: "🕵️ Muito suspeito",            arte: "🕵️", cima: "Hmm...", baixo: "muito suspeito" },
+  { id: "pikachu",      nome: "😮 Pikachu surpreso",            cima: "Eu vendo você",       baixo: "clicar no errado" },
+  { id: "math-lady",    nome: "🧮 Nazaré confusa",              cima: "Tentando entender",   baixo: "por que você clicou aí" },
+  { id: "drake",        nome: "🙅 Drake (não × sim)",            cima: "Clicar no errado",    baixo: "Clicar no certo" },
+  { id: "fine",         nome: "🔥 Tá tudo bem (cachorro no fogo)", cima: "Tá tudo bem",       baixo: "(não tá)" },
+  { id: "woman-cat",    nome: "😾 Mulher gritando com o gato",  cima: "",                    baixo: "Eu vs. você clicando no errado" },
+  { id: "db",           nome: "👀 Namorado distraído",          cima: "Você ignorando",      baixo: "a resposta certa" },
+  { id: "harold",       nome: "☕ Harold escondendo a dor",      cima: "Eu fingindo que",     baixo: "não doeu" },
+  { id: "khaby-lame",   nome: "🤷 Khaby Lame",                  cima: "Era só",              baixo: "clicar no outro" },
+  { id: "cheems",       nome: "🐕 Cheems",                      cima: "Você me magoou",      baixo: "mumito" },
+  { id: "doge",         nome: "🐶 Doge",                        cima: "Muito errado",        baixo: "Tão triste. Uau" },
+  { id: "stonks",       nome: "📈 Stonks",                      cima: "Seus erros",          baixo: "Stonks" },
+  { id: "disastergirl", nome: "😈 Menina do incêndio",          cima: "Eu vendo o botão",    baixo: "errado pegar fogo" },
+  { id: "rollsafe",     nome: "🧠 Cara apontando pra cabeça",   cima: "Não tem como errar",  baixo: "se clicar no certo" },
+  { id: "spongebob",    nome: "🧽 Bob Esponja zoando",          cima: "aI, eU nÃo SeI",      baixo: "qUaL é A cErTa" },
+  { id: "kombucha",     nome: "🤨 Menina do kombucha",          cima: "Hmm...",              baixo: "resposta suspeita" },
+  { id: "facepalm",     nome: "🤦 Facepalm",                    cima: "Não acredito",        baixo: "que você fez isso" },
+  { id: "grumpycat",    nome: "😒 Gato rabugento",              cima: "Resposta errada?",    baixo: "Não aceito" },
+  { id: "sk",           nome: "🧒 Criança desconfiada",         cima: "Então quer dizer",    baixo: "que você não me ama?" },
+  { id: "sadfrog",      nome: "🐸 Sapo triste",                 cima: "Chorei",              baixo: "de verdade" },
+  { id: "cryingfloor",  nome: "😭 Chorando no chão",            cima: "Eu depois",           baixo: "dessa resposta" },
+  { id: "gone",         nome: "💸 E lá se foi",                 cima: "E lá se vai",         baixo: "meu coração" },
+  { id: "noidea",       nome: "🐕 Cachorro no computador",      cima: "Eu não faço ideia",   baixo: "do que você tá fazendo" },
 ];
 const MEME_POR_ID = Object.fromEntries(MEMES.map(m => [m.id, m]));
 
@@ -268,16 +267,16 @@ const EXEMPLO = {
   mensagemFinal: "Você acertou todas (mesmo tentando errar 😏). Obrigado por ser essa pessoa incrível na minha vida. Eu te amo muito! ❤️",
   imagemFinal: "💖",
   perguntas: [
-    { emoji: "🥺", pergunta: "Você me ama?",                          certo: "Sim 💖",         errado: "Não",     truque: "fugir",       meme: "naopode" },
-    { emoji: "😎", pergunta: "Quem é o namorado mais lindo do mundo?", certo: "Você, claro 😍", errado: "Outro",   truque: "encolher",    meme: "tirando" },
-    { emoji: "🍕", pergunta: "Topa sair comigo esse fim de semana?",   certo: "Topo!",          errado: "Não",     truque: "mudarTexto",  meme: "chorei",
+    { emoji: "🥺", pergunta: "Você me ama?",                          certo: "Sim 💖",         errado: "Não",     truque: "fugir",       meme: "pikachu" },
+    { emoji: "😎", pergunta: "Quem é o namorado mais lindo do mundo?", certo: "Você, claro 😍", errado: "Outro",   truque: "encolher",    meme: "math-lady" },
+    { emoji: "🍕", pergunta: "Topa sair comigo esse fim de semana?",   certo: "Topo!",          errado: "Não",     truque: "mudarTexto",  meme: "cheems",
       textos: "Tem certeza? 🤨\nPensa bem...\nÚltima chance!\nVou chorar 😢\nSim 💖" },
     { emoji: "🤔", pergunta: "Quem tem sempre razão?",                  certo: "Você, amor",     errado: "Eu",      truque: "trocar",      meme: "drake" },
-    { emoji: "💯", pergunta: "Que nota você dá pro nosso namoro?",      certo: "10 ✨",           errado: "9",       truque: "carregando",  meme: "erro404" },
+    { emoji: "💯", pergunta: "Que nota você dá pro nosso namoro?",      certo: "10 ✨",           errado: "9",       truque: "carregando",  meme: "rollsafe" },
     { emoji: "💍", pergunta: "Vai ficar comigo pra sempre?",            certo: "Pra sempre 💞",  errado: "Não sei", truque: "multiplicar", meme: "aleatorio" },
   ],
 };
-const NOVA_PERGUNTA = { emoji: "💘", pergunta: "", certo: "Sim", errado: "Não", truque: "aleatorio", meme: "aleatorio", memeUrl: "", textos: "" };
+const NOVA_PERGUNTA = { emoji: "💘", pergunta: "", certo: "Sim", errado: "Não", truque: "aleatorio", meme: "aleatorio", memeUrl: "", memeCima: "", memeBaixo: "", textos: "" };
 
 /* =================== UTILIDADES =================== */
 const $ = (id) => document.getElementById(id);
@@ -307,7 +306,8 @@ function limparConfig(c) {
       emoji: s(p.emoji, 500), pergunta: s(p.pergunta, 200),
       certo: s(p.certo, 40), errado: s(p.errado, 40),
       truque: TRUQUES.some(t => t[0] === p.truque) ? p.truque : "fugir",
-      meme: s(p.meme || "nenhum", 40), memeUrl: s(p.memeUrl, 500), textos: s(p.textos, 400),
+      meme: ["aleatorio", "url", "nenhum"].includes(p.meme) || MEME_POR_ID[p.meme] ? p.meme : "aleatorio",
+      memeUrl: s(p.memeUrl, 500), memeCima: s(p.memeCima, 60), memeBaixo: s(p.memeBaixo, 60), textos: s(p.textos, 400),
     })),
   };
 }
@@ -339,36 +339,28 @@ async function decodificar(t) {
   return JSON.parse(texto);
 }
 
-/* =================== MEME POPUP =================== */
-const pop = $("pop");
-let timerPop = 0, ultimoPop = 0;
-
-function memeElemento(spec, url) {
-  if (spec === "url") {
-    if (!ehLink(url)) return null;
-    const img = document.createElement("img");
-    img.src = url.trim(); img.alt = "meme";
-    return img;
+/* =================== MEME =================== */
+/* monta o meme (imagem + legenda); q = pergunta, com legendas opcionais */
+function memeElemento(q) {
+  let src, cima, baixo;
+  if (q.meme === "url") {
+    if (!ehLink(q.memeUrl)) return null;
+    src = q.memeUrl.trim(); cima = ""; baixo = "";
+  } else {
+    const m = q.meme === "aleatorio" ? sortear(MEMES) : MEME_POR_ID[q.meme];
+    if (!m) return null;
+    src = "memes/" + m.id + ".jpg"; cima = m.cima; baixo = m.baixo;
   }
-  const m = spec === "aleatorio" ? sortear(MEMES) : MEME_POR_ID[spec];
-  if (!m) return null;
-  const d = el("div", "meme" + (m.drake ? " drake" : ""));
-  if (m.drake) d.append(el("div", "arte", m.a), el("div", "txt", m.ta), el("div", "arte", m.b), el("div", "txt", m.tb));
-  else d.append(el("div", "txt", m.cima), el("div", "arte", m.arte), el("div", "txt", m.baixo));
+  if (q.memeCima) cima = q.memeCima;
+  if (q.memeBaixo) baixo = q.memeBaixo;
+  const d = el("div", "meme entrar");
+  const img = document.createElement("img");
+  img.src = src; img.alt = [cima, baixo].filter(Boolean).join(" ") || "meme";
+  img.onerror = () => d.replaceChildren(el("div", "falhou", "🖼️ Essa imagem não carregou. Confira o link."));
+  d.append(img);
+  if (cima) d.append(el("div", "cap cima", cima));
+  if (baixo) d.append(el("div", "cap baixo", baixo));
   return d;
-}
-
-function mostrarMeme(spec, url, forcar) {
-  if (!spec || spec === "nenhum") return;
-  const agora = Date.now();
-  if (!forcar && agora - ultimoPop < 900) return;   // não vira spam no "fugir"
-  const conteudo = memeElemento(spec, url);
-  if (!conteudo) return;
-  ultimoPop = agora;
-  pop.replaceChildren(conteudo);
-  pop.classList.remove("mostrar"); void pop.offsetWidth; pop.classList.add("mostrar");
-  clearTimeout(timerPop);
-  timerPop = setTimeout(() => pop.classList.remove("mostrar"), 2300);
 }
 
 /* =================== QUIZ =================== */
@@ -384,13 +376,14 @@ const dicas = {
 };
 
 function visual(valor, padrao) {
+  const caixa = el("div", "visual");
   const v = String(valor || "").trim() || padrao;
   if (ehLink(v)) {
     const img = document.createElement("img");
     img.className = "foto"; img.src = v; img.alt = "";
-    return img;
-  }
-  return el("div", "emoji", v);
+    caixa.append(img);
+  } else caixa.append(el("div", "emoji", v));
+  return caixa;
 }
 
 function animarCard() { card.classList.remove("entrar"); void card.offsetWidth; card.classList.add("entrar"); }
@@ -440,10 +433,11 @@ function mostrarPergunta() {
   certo.onclick = acertou;
   if (Math.random() < 0.5) botoes.append(certo, errado); else botoes.append(errado, certo);
 
-  card.append(prog, visual(q.emoji, "💘"), el("h1", "", q.pergunta || "..."), dica, botoes);
+  const caixa = visual(q.emoji, "💘");
+  card.append(prog, caixa, el("h1", "", q.pergunta || "..."), dica, botoes);
 
   const truque = q.truque === "aleatorio" ? sortear(NOMES_TRUQUES) : q.truque;
-  const ctx = { q, certo, errado, botoes, dica, tentativas: 0 };
+  const ctx = { q, certo, errado, botoes, dica, caixa, tentativas: 0, ultimoMeme: 0 };
   (truques[truque] || truques.fugir)(ctx);
 }
 
@@ -452,13 +446,17 @@ function falar(ctx, lista) { ctx.dica.textContent = lista[(ctx.tentativas - 1) %
 function errou(ctx) {
   ctx.tentativas++;
   errosTotais++;
-  mostrarMeme(ctx.q.meme, ctx.q.memeUrl);
+  // o meme entra no lugar do emoji, dentro do cartão (não cobre os botões)
+  const agora = Date.now();
+  if (agora - ctx.ultimoMeme > 900) {
+    const m = memeElemento(ctx.q);
+    if (m) { ctx.caixa.replaceChildren(m); ctx.ultimoMeme = agora; }
+  }
   if (navigator.vibrate) try { navigator.vibrate(30); } catch (e) {}
 }
 
 function acertou() {
   palco.replaceChildren();
-  pop.classList.remove("mostrar");
   chuvaDeCoracoes(12);
   indice++;
   setTimeout(indice < CONFIG.perguntas.length ? mostrarPergunta : telaFinal, 350);
@@ -679,16 +677,31 @@ function desenharLista() {
           <textarea data-campo="textos" maxlength="400" placeholder="Tem certeza?&#10;Pensa bem...&#10;Sim 💖">${esc(p.textos)}</textarea></label>
         <label class="cheio">Meme quando ela errar
           <span class="linha-meme"><select data-campo="meme">${opcoes(LISTA_MEMES, p.meme)}</select>
-          <button class="mini" type="button" data-acao="ver" aria-label="Ver meme">👀</button></span></label>
-        <label class="cheio so-url">Link da imagem ou GIF <small>(começando com https://)</small>
+          <button class="mini" type="button" data-acao="ver" aria-label="Sortear ou ver o meme de novo">🔁</button></span></label>
+        <label class="cheio so-url">Link da imagem ou GIF da internet <small>(copie o endereço da imagem, começando com https://)</small>
           <input data-campo="memeUrl" maxlength="500" value="${esc(p.memeUrl)}" placeholder="https://..."></label>
+        <label class="so-legenda">Texto em cima <small>(opcional)</small>
+          <input data-campo="memeCima" maxlength="60" value="${esc(p.memeCima)}" placeholder="${esc(MEME_POR_ID[p.meme]?.cima || "")}"></label>
+        <label class="so-legenda">Texto embaixo <small>(opcional)</small>
+          <input data-campo="memeBaixo" maxlength="60" value="${esc(p.memeBaixo)}" placeholder="${esc(MEME_POR_ID[p.meme]?.baixo || "")}"></label>
+        <div class="cheio previa-meme" aria-label="Prévia do meme"></div>
       </div>
     </div>`).join("") || `<p class="aviso">Nenhuma pergunta ainda. Adicione a primeira 👇</p>`;
+  $("lista").querySelectorAll(".q").forEach(atualizarPrevia);
+}
+
+function atualizarPrevia(box) {
+  const p = estado.perguntas[+box.dataset.i];
+  const alvo = box.querySelector(".previa-meme");
+  const m = memeElemento(p);
+  alvo.replaceChildren(m || el("small", "", p.meme === "url" ? "Cole o link da imagem pra ver a prévia" : ""));
+  const padrao = MEME_POR_ID[p.meme];
+  box.querySelector('[data-campo="memeCima"]').placeholder = padrao?.cima || "";
+  box.querySelector('[data-campo="memeBaixo"]').placeholder = padrao?.baixo || "";
 }
 
 function abrirEditor() {
   palco.replaceChildren();
-  pop.classList.remove("mostrar");
   document.body.classList.remove("modo-quiz");
   $("quiz").hidden = true; $("voltarEditor").hidden = true;
   $("editor").hidden = false; $("barraEditor").hidden = false;
@@ -707,7 +720,8 @@ function ligarEditor() {
     const p = estado.perguntas[+box.dataset.i];
     p[campo] = e.target.value;
     if (campo === "truque") box.dataset.truque = p.truque;
-    if (campo === "meme") { box.dataset.meme = p.meme; mostrarMeme(p.meme, p.memeUrl, true); }
+    if (campo === "meme") box.dataset.meme = p.meme;
+    if (campo.startsWith("meme")) atualizarPrevia(box);
     salvar();
   });
 
@@ -716,7 +730,7 @@ function ligarEditor() {
     if (!b) return;
     e.preventDefault();
     const i = +b.closest(".q").dataset.i, ps = estado.perguntas, acao = b.dataset.acao;
-    if (acao === "ver") return mostrarMeme(ps[i].meme, ps[i].memeUrl, true);
+    if (acao === "ver") return atualizarPrevia(b.closest(".q"));
     if (acao === "cima" && i > 0) [ps[i - 1], ps[i]] = [ps[i], ps[i - 1]];
     if (acao === "baixo" && i < ps.length - 1) [ps[i + 1], ps[i]] = [ps[i], ps[i + 1]];
     if (acao === "apagar") ps.splice(i, 1);
