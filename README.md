@@ -1,6 +1,6 @@
 # Site pra namorada 💌
 
-Um quiz de perguntas com dois botões. Quando ela tenta clicar na resposta errada, rola uma pegadinha (o botão foge, encolhe, muda de texto, troca de lugar, dá "erro 404" e cai, ou se multiplica) e aparece um meme de reação. No final tem chuva de corações e uma mensagem.
+Um quiz de perguntas com dois botões. Quando ela tenta clicar na resposta errada, rola uma pegadinha: são 14, como o botão que foge, o captcha falso, a senha "eu te amo", os termos e condições absurdos, o cachorro que rouba o botão, a bomba, o cartão de cabeça pra baixo e o download de coragem que trava em 99% e aparece um meme de reação. No final tem chuva de corações e uma mensagem.
 
 ## Como usar
 1. Abra o site **sem nada depois do `#`**: aparece o editor.

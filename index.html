@@ -97,6 +97,33 @@
 
   #voltarEditor { position: fixed; left: 12px; bottom: 12px; z-index: 20; }
 
+  /* ================= JANELAS E BICHOS ================= */
+  #palco > .fundo { position: fixed; inset: 0; display: grid; place-items: center; padding: 20px; background: rgba(74, 23, 48, .45); z-index: 40; animation: aparecer .2s; }
+  @keyframes aparecer { from { opacity: 0; } }
+  .janela { width: 100%; max-width: 360px; max-height: 90vh; overflow: auto; background: #fff; border-radius: 20px; padding: 20px; text-align: center; box-shadow: 0 20px 60px rgba(0,0,0,.3); animation: brotar .35s cubic-bezier(.2,.9,.3,1.5); }
+  .janela h2 { font-size: 19px; margin: 0 0 8px; }
+  .janela p { margin: 8px 0; line-height: 1.45; }
+  .janela .btn { margin: 6px 4px 0; font-size: 16px; padding: 12px 20px; }
+  .janela input { user-select: text; -webkit-user-select: text; margin: 8px 0; text-align: center; }
+  .janela .erro { color: #c0262d; font-weight: 700; min-height: 1.4em; }
+  .captcha-topo { background: #4a90e2; color: #fff; border-radius: 10px; padding: 12px; text-align: left; margin-bottom: 8px; }
+  .captcha-topo small { display: block; opacity: .9; }
+  .captcha-topo strong { font-size: 18px; }
+  .grade-captcha { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+  .grade-captcha button { aspect-ratio: 1; font-size: 40px; border: none; background: #eef2f6; border-radius: 4px; cursor: pointer; transition: transform .15s; }
+  .grade-captcha button.sel { transform: scale(.85); outline: 4px solid #4a90e2; }
+  .termos { text-align: left; font-size: 14px; background: #fafafa; border: 1px solid #eee; border-radius: 10px; padding: 10px 12px 10px 30px; margin: 8px 0; max-height: 190px; overflow: auto; }
+  .termos li { margin-bottom: 6px; }
+  .marcar { display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 600; margin: 12px 0 4px; }
+  .marcar input { width: 22px; height: 22px; min-height: 0; margin: 0; }
+  #palco > .bicho { font-size: 56px; line-height: 1; transition: left .9s ease-out; z-index: 6; }
+  .bicho span { display: inline-block; transform: scaleX(-1); }
+  #palco > .boom { font-size: 90px; line-height: 1; transform: translate(-50%, -50%); animation: boom .7s ease-out forwards; z-index: 6; pointer-events: none; }
+  @keyframes boom { from { transform: translate(-50%, -50%) scale(.2); } 60% { opacity: 1; } to { transform: translate(-50%, -50%) scale(2.2); opacity: 0; } }
+  #palco > .letra { font-weight: 700; font-size: 18px; color: var(--rosa-escuro); pointer-events: none; }
+  .btn.bomba { background: #c0262d; color: #fff; border-color: #c0262d; }
+  .btn.baixando { background: linear-gradient(90deg, #ffd0e1 var(--p, 0%), #fff var(--p, 0%)); }
+
   /* ================= MEMES ================= */
   /* área fixa no topo do cartão: emoji, foto ou meme, sem empurrar os botões */
   .visual { height: 170px; display: grid; place-items: center; margin-bottom: 12px; }
@@ -255,6 +282,14 @@ const TRUQUES = [
   ["trocar",      "🔄 Os botões trocam de lugar"],
   ["carregando",  "⏳ Finge carregar, dá erro e cai"],
   ["multiplicar", "✨ Aparecem vários botões certos"],
+  ["captcha",     "🤖 Captcha falso: \"prove que não é um robô\""],
+  ["senha",       "🔒 Pede senha (a senha é \"eu te amo\")"],
+  ["termos",      "📜 Termos e condições absurdos"],
+  ["cachorro",    "🐕 Um cachorro rouba o botão"],
+  ["explodir",    "💣 O botão vira bomba e explode"],
+  ["cabecaPraBaixo", "🙃 O cartão vira de cabeça pra baixo"],
+  ["desmontar",   "🧩 O botão se desmonta letra por letra"],
+  ["download",    "📶 Download de coragem que trava em 99%"],
   ["aleatorio",   "🎲 Surpresa (sorteia uma)"],
 ];
 const NOMES_TRUQUES = TRUQUES.map(t => t[0]).filter(t => t !== "aleatorio");
@@ -267,13 +302,17 @@ const EXEMPLO = {
   mensagemFinal: "Você acertou todas (mesmo tentando errar 😏). Obrigado por ser essa pessoa incrível na minha vida. Eu te amo muito! ❤️",
   imagemFinal: "💖",
   perguntas: [
-    { emoji: "🥺", pergunta: "Você me ama?",                          certo: "Sim 💖",         errado: "Não",     truque: "fugir",       meme: "pikachu" },
-    { emoji: "😎", pergunta: "Quem é o namorado mais lindo do mundo?", certo: "Você, claro 😍", errado: "Outro",   truque: "encolher",    meme: "math-lady" },
-    { emoji: "🍕", pergunta: "Topa sair comigo esse fim de semana?",   certo: "Topo!",          errado: "Não",     truque: "mudarTexto",  meme: "cheems",
+    { emoji: "🥺", pergunta: "Você me ama?",                          certo: "Sim 💖",         errado: "Não",          truque: "fugir",          meme: "pikachu" },
+    { emoji: "😎", pergunta: "Quem é o namorado mais lindo do mundo?", certo: "Você, claro 😍", errado: "Outro",        truque: "encolher",       meme: "math-lady" },
+    { emoji: "🤖", pergunta: "Eu sou um bom namorado?",                certo: "O melhor 🥰",    errado: "Não",          truque: "captcha",        meme: "sk" },
+    { emoji: "🍕", pergunta: "Topa sair comigo esse fim de semana?",   certo: "Topo!",          errado: "Não",          truque: "mudarTexto",     meme: "cheems",
       textos: "Tem certeza? 🤨\nPensa bem...\nÚltima chance!\nVou chorar 😢\nSim 💖" },
-    { emoji: "🤔", pergunta: "Quem tem sempre razão?",                  certo: "Você, amor",     errado: "Eu",      truque: "trocar",      meme: "drake" },
-    { emoji: "💯", pergunta: "Que nota você dá pro nosso namoro?",      certo: "10 ✨",           errado: "9",       truque: "carregando",  meme: "rollsafe" },
-    { emoji: "💍", pergunta: "Vai ficar comigo pra sempre?",            certo: "Pra sempre 💞",  errado: "Não sei", truque: "multiplicar", meme: "aleatorio" },
+    { emoji: "🤔", pergunta: "Quem tem sempre razão?",                  certo: "Você, amor",     errado: "Eu",           truque: "cachorro",       meme: "drake" },
+    { emoji: "🙏", pergunta: "Você me perdoa por tudo?",                certo: "Perdoo 💕",      errado: "Nunca",        truque: "senha",          meme: "harold" },
+    { emoji: "😂", pergunta: "Eu sou engraçado?",                       certo: "Muito 😂",       errado: "Nem um pouco", truque: "cabecaPraBaixo", meme: "spongebob" },
+    { emoji: "💍", pergunta: "Vai casar comigo um dia?",                certo: "Vou 💍",         errado: "Não",          truque: "termos",         meme: "kombucha" },
+    { emoji: "💯", pergunta: "Que nota você dá pro nosso namoro?",      certo: "10 ✨",           errado: "9",            truque: "explodir",       meme: "fine" },
+    { emoji: "♾️", pergunta: "Vai ficar comigo pra sempre?",            certo: "Pra sempre 💞",  errado: "Não sei",      truque: "multiplicar",    meme: "aleatorio" },
   ],
 };
 const NOVA_PERGUNTA = { emoji: "💘", pergunta: "", certo: "Sim", errado: "Não", truque: "aleatorio", meme: "aleatorio", memeUrl: "", memeCima: "", memeBaixo: "", textos: "" };
@@ -386,7 +425,10 @@ function visual(valor, padrao) {
   return caixa;
 }
 
-function animarCard() { card.classList.remove("entrar"); void card.offsetWidth; card.classList.add("entrar"); }
+function animarCard() {
+  card.style.transform = ""; card.style.transition = "";
+  card.classList.remove("entrar"); void card.offsetWidth; card.classList.add("entrar");
+}
 
 function abrirQuiz(config, previa) {
   CONFIG = config;
@@ -593,7 +635,238 @@ const truques = {
       }
     };
   },
+
+  /* 🤖 captcha falso */
+  captcha(ctx) {
+    const { errado } = ctx;
+    errado.onclick = () => {
+      errou(ctx);
+      const j = janela();
+      const itens = ["🐸", "🍕", "🧦", "🦆", "🥦", "🚗", "🐌", "🧀", "🪑", "🦒", "🍍", "🧻"].sort(() => Math.random() - .5).slice(0, 9);
+      const topo = el("div", "captcha-topo");
+      topo.append(el("small", "", "Selecione todas as imagens com"), el("strong", "", "o amor da sua vida"), el("small", "", "Se não houver nenhuma, clique em Verificar"));
+      const grade = el("div", "grade-captcha");
+      itens.forEach(i => { const t = el("button", "", i); t.type = "button"; t.onclick = () => t.classList.toggle("sel"); grade.append(t); });
+      const verificar = el("button", "btn certo", "Verificar");
+      verificar.onclick = () => {
+        j.caixa.replaceChildren(
+          el("h2", "", "❌ Verificação falhou"),
+          el("p", "", "O amor da sua vida não estava em nenhuma imagem… porque ele tá do outro lado da tela esperando você responder certo 😌"),
+          el("p", "", "Robôs sem coração não podem responder “" + (ctx.q.errado || "Não") + "”."),
+        );
+        const ok = el("button", "btn certo", "Tá bom 🙄");
+        ok.onclick = () => { j.fechar(); errado.classList.add("sumir"); setTimeout(() => errado.remove(), 400); ctx.dica.textContent = "Opção bloqueada pelo sistema anti-robô 🤖"; };
+        j.caixa.append(ok);
+      };
+      j.caixa.append(topo, grade, verificar);
+    };
+  },
+
+  /* 🔒 senha: a senha é "eu te amo" */
+  senha(ctx) {
+    const { errado, q } = ctx;
+    errado.onclick = () => {
+      errou(ctx);
+      const j = janela();
+      const campo = el("input"); campo.type = "text"; campo.placeholder = "Senha"; campo.autocomplete = "off";
+      const msg = el("p", "erro", "");
+      const entrar = el("button", "btn certo", "Entrar");
+      const desistir = el("button", "btn leve", "Desistir");
+      let falhas = 0;
+      const tentar = () => {
+        const t = campo.value.toLowerCase().normalize("NFD").replace(/[^a-z]/g, "");
+        if (t.includes("teamo")) {
+          j.fechar();
+          ctx.dica.textContent = "Senha correta! Resposta trocada para “" + (q.certo || "Sim") + "” 😘";
+          setTimeout(acertou, 900);
+          return;
+        }
+        falhas++;
+        tremer(j.caixa);
+        msg.textContent = falhas >= 2 ? "Senha incorreta ❌ Dica: são 3 palavras e começa com “eu te…”" : "Senha incorreta ❌";
+      };
+      entrar.onclick = tentar;
+      campo.onkeydown = (e) => { if (e.key === "Enter") tentar(); };
+      desistir.onclick = () => { j.fechar(); ctx.dica.textContent = "Sem senha, sem resposta errada 😌"; };
+      j.caixa.append(el("h2", "", "🔒 Resposta protegida"), el("p", "", "Pra responder “" + (q.errado || "Não") + "”, digite a senha:"), campo, msg, entrar, desistir);
+      setTimeout(() => campo.focus(), 50);
+    };
+  },
+
+  /* 📜 termos e condições */
+  termos(ctx) {
+    const { errado, q } = ctx;
+    errado.onclick = () => {
+      errou(ctx);
+      const j = janela();
+      const lista = el("ol", "termos");
+      [
+        "Você abre mão de todos os beijos acumulados até hoje.",
+        "Você aceita assistir todos os filmes que eu escolher pelos próximos 10 anos.",
+        "Você concorda que o namorado sempre teve razão, inclusive naquela vez.",
+        "Todo abraço passa a ser cobrado em dobro.",
+        "Fica proibido roubar batata frita do meu prato (cláusula irrevogável).",
+        "Este contrato só pode ser cancelado com um beijo.",
+      ].forEach(t => lista.append(el("li", "", t)));
+      const marca = el("label", "marcar"); const caixa = el("input"); caixa.type = "checkbox";
+      marca.append(caixa, document.createTextNode("Li e concordo"));
+      const aceitar = el("button", "btn certo", "Aceitar"); aceitar.disabled = true; aceitar.style.opacity = .5;
+      caixa.onchange = () => { aceitar.disabled = !caixa.checked; aceitar.style.opacity = caixa.checked ? 1 : .5; };
+      const recusar = el("button", "btn leve", "Recusar");
+      const fim = (texto) => {
+        j.caixa.replaceChildren(el("h2", "", "📜 Contrato cancelado"), el("p", "", texto));
+        const ok = el("button", "btn certo", "Tá bom 😑");
+        ok.onclick = () => { j.fechar(); soltarNoPalco(errado); errado.classList.add("cair"); setTimeout(() => errado.remove(), 1100); ctx.dica.textContent = "Essa opção foi juridicamente anulada ⚖️"; };
+        j.caixa.append(ok);
+      };
+      aceitar.onclick = () => fim("A cláusula 6 foi ativada automaticamente. Contrato cancelado, e agora você me deve um beijo 😘");
+      recusar.onclick = () => fim("Sem aceitar os termos não dá pra responder “" + (q.errado || "Não") + "”. Que pena 🤷");
+      j.caixa.append(el("h2", "", "📜 Termos e condições"), el("p", "", "Para responder “" + (q.errado || "Não") + "”, leia com atenção:"), lista, marca, aceitar, recusar);
+    };
+  },
+
+  /* 🐕 um cachorro rouba o botão */
+  cachorro(ctx) {
+    const { errado } = ctx;
+    errado.onclick = () => {
+      if (errado.dataset.foi) return;
+      errado.dataset.foi = "1";
+      errou(ctx);
+      ctx.dica.textContent = "Pega, Totó! 🐕";
+      soltarNoPalco(errado);
+      errado.style.pointerEvents = "none";
+      const r = errado.getBoundingClientRect();
+      const dog = el("div", "bicho"); dog.append(el("span", "", "🐕"));
+      dog.style.left = "-80px"; dog.style.top = (r.top + r.height / 2 - 34) + "px";
+      palco.append(dog);
+      requestAnimationFrame(() => requestAnimationFrame(() => { dog.style.left = (r.left - 52) + "px"; }));
+      setTimeout(() => {
+        const fim = window.innerWidth + 40;
+        dog.style.transition = errado.style.transition = "left 1.1s ease-in";
+        dog.style.left = fim + "px"; errado.style.left = (fim + 52) + "px";
+        ctx.dica.textContent = "Ele levou a resposta errada embora 🐕💨";
+      }, 1000);
+      setTimeout(() => { dog.remove(); errado.remove(); }, 2300);
+    };
+  },
+
+  /* 💣 vira bomba e explode */
+  explodir(ctx) {
+    const { errado } = ctx;
+    errado.onclick = () => {
+      if (errado.disabled) return;
+      errou(ctx);
+      errado.disabled = true;
+      errado.classList.add("bomba");
+      ctx.dica.textContent = "Ih... esse botão vai explodir 😬";
+      let n = 3;
+      const contar = () => {
+        if (n === 0) {
+          const r = errado.getBoundingClientRect();
+          const b = el("div", "boom", "💥");
+          b.style.left = r.left + r.width / 2 + "px"; b.style.top = r.top + r.height / 2 + "px";
+          palco.append(b);
+          errado.style.visibility = "hidden";
+          tremer(card);
+          if (navigator.vibrate) try { navigator.vibrate([60, 40, 120]); } catch (e) {}
+          ctx.dica.textContent = "BOOM! Opção destruída 💥";
+          setTimeout(() => b.remove(), 800);
+          return;
+        }
+        errado.textContent = "💣 " + n--;
+        tremer(errado);
+        setTimeout(contar, 750);
+      };
+      contar();
+    };
+  },
+
+  /* 🙃 o cartão vira de cabeça pra baixo */
+  cabecaPraBaixo(ctx) {
+    const { errado } = ctx;
+    const giros = ["rotate(180deg)", "scaleX(-1)", "rotate(540deg) scale(.85)"];
+    const falas = ["Opa, virou tudo 🙃", "Agora tá espelhado 🪞", "Tontura total 😵‍💫"];
+    card.style.transition = "transform .7s cubic-bezier(.3,1.4,.5,1)";
+    errado.onclick = () => {
+      errou(ctx);
+      const n = ctx.tentativas - 1;
+      if (n < giros.length) {
+        card.style.transform = giros[n];
+        ctx.dica.textContent = falas[n];
+      }
+      if (n >= giros.length - 1) {
+        setTimeout(() => {
+          card.style.transform = "";
+          errado.classList.add("sumir");
+          setTimeout(() => errado.remove(), 400);
+          ctx.dica.textContent = "O botão errado ficou tonto e foi embora 😵";
+        }, 1100);
+      }
+    };
+  },
+
+  /* 🧩 desmonta letra por letra */
+  desmontar(ctx) {
+    const { errado } = ctx;
+    errado.onclick = () => {
+      errou(ctx);
+      const letras = Array.from(errado.textContent);
+      errado.replaceChildren(...letras.map(l => { const sp = el("span", "", l); sp.style.display = "inline-block"; sp.style.whiteSpace = "pre"; return sp; }));
+      const pedacos = [...errado.children].map(sp => ({ r: sp.getBoundingClientRect(), t: sp.textContent }));
+      const marcador = el("span");
+      const rb = errado.getBoundingClientRect();
+      marcador.style.cssText = `display:inline-block;width:${rb.width}px;height:${rb.height}px`;
+      errado.replaceWith(marcador);
+      pedacos.forEach(({ r, t }) => {
+        const l = el("div", "letra", t);
+        l.style.left = r.left + "px"; l.style.top = r.top + "px";
+        l.style.animation = `cair ${0.9 + Math.random() * 0.8}s cubic-bezier(.5,0,.9,.4) ${Math.random() * 0.4}s forwards`;
+        palco.append(l);
+      });
+      ctx.dica.textContent = "O botão se desmontou de vergonha 🫣";
+    };
+  },
+
+  /* 📶 download de coragem que trava em 99% */
+  download(ctx) {
+    const { errado, q } = ctx;
+    errado.onclick = () => {
+      if (errado.disabled) return;
+      errou(ctx);
+      errado.disabled = true;
+      errado.classList.add("baixando");
+      ctx.dica.textContent = "Baixando coragem pra responder isso...";
+      let p = 0;
+      const subir = setInterval(() => {
+        p = Math.min(99, p + 3 + Math.random() * 9);
+        errado.style.setProperty("--p", p + "%");
+        errado.textContent = Math.floor(p) + "%";
+        if (p >= 99) {
+          clearInterval(subir);
+          const passos = ["99%... quase", "99%... a internet caiu", "99%... 📶❌"];
+          passos.forEach((t, i) => setTimeout(() => { errado.textContent = t; }, 900 * (i + 1)));
+          setTimeout(() => {
+            ctx.dica.textContent = "Erro: coragem insuficiente. Trocamos pela resposta certa 😇";
+            errado.textContent = q.certo || "Sim";
+            errado.classList.remove("baixando", "errado"); errado.classList.add("certo");
+            errado.style.removeProperty("--p");
+            errado.disabled = false;
+            errado.onclick = acertou;
+          }, 900 * (passos.length + 1));
+        }
+      }, 120);
+    };
+  },
 };
+
+/* janelinha por cima do cartão (fecha sozinha quando muda de pergunta) */
+function janela() {
+  const fundo = el("div", "fundo");
+  const caixa = el("div", "janela");
+  fundo.append(caixa);
+  palco.append(fundo);
+  return { caixa, fechar: () => fundo.remove() };
+}
 
 function telaFinal() {
   palco.replaceChildren();
