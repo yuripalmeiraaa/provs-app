@@ -8,6 +8,7 @@ Os inscritos (nome + e-mail) ficam salvos numa tabela do [Supabase](https://supa
 | Arquivo | O que é |
 |---|---|
 | `index.html` | A página |
+| `logo.svg` | Logo Groovie. em vetor (também usada como ícone da aba) |
 | `styles.css` | Visual (cores no topo, em `:root`) |
 | `script.js` | Validação e envio do formulário |
 | `config.js` | **Onde você cola as chaves do Supabase** |
