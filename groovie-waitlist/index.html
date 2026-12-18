@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Groovie · Lista de espera</title>
+  <meta name="description" content="Groovie: smoothie de fruta de verdade, em garrafa. Entre na lista de espera e prove primeiro." />
+  <meta property="og:title" content="Groovie · Lista de espera" />
+  <meta property="og:description" content="Smoothie de fruta de verdade, em garrafa. Entre na lista e prove primeiro." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Shrikhand&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="blob blob-a" aria-hidden="true"></div>
+  <div class="blob blob-b" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="copy">
+      <p class="logo">Groovie</p>
+      <h1>Smoothie de fruta de verdade, <span>em garrafa.</span></h1>
+      <p class="lead">
+        Sem açúcar adicionado, sem conservante, só fruta batida e muito sabor.
+        Estamos quase lá: entre na lista de espera e seja um dos primeiros a provar.
+      </p>
+
+      <form id="waitlist-form" class="form" novalidate>
+        <div class="field">
+          <label for="name">Seu nome</label>
+          <input id="name" name="name" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?" required maxlength="80" />
+        </div>
+        <div class="field">
+          <label for="email">Seu e-mail</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required maxlength="160" />
+        </div>
+        <!-- campo invisível anti-robô: pessoas não preenchem -->
+        <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+        <button type="submit" id="submit-btn">Quero provar primeiro</button>
+        <p id="form-msg" class="msg" role="status" aria-live="polite"></p>
+      </form>
+
+      <ul class="perks">
+        <li><strong>Prova antes de todo mundo</strong> no lançamento</li>
+        <li><strong>Desconto de fundador</strong> na primeira compra</li>
+        <li><strong>Vote nos sabores</strong> que vão pra garrafa</li>
+      </ul>
+    </section>
+
+    <section class="art" aria-hidden="true">
+      <svg viewBox="0 0 220 420" class="bottle">
+        <defs>
+          <clipPath id="body">
+            <path d="M80 20 h60 v50 c0 20 40 40 40 80 v230 c0 18 -14 30 -30 30 h-80 c-16 0 -30 -12 -30 -30 v-230 c0 -40 40 -60 40 -80 z" />
+          </clipPath>
+        </defs>
+        <rect x="76" y="0" width="68" height="30" rx="8" fill="#2b124c" />
+        <g clip-path="url(#body)">
+          <rect x="0" y="0" width="220" height="420" fill="#fff4e6" />
+          <path class="wave" d="M0 150 q30 -18 55 0 t55 0 t55 0 t55 0 t55 0 V420 H0 Z" fill="#ff5d8f" />
+          <path d="M0 260 q30 -14 55 0 t55 0 t55 0 t55 0 V420 H0 Z" fill="#ff8a3d" />
+          <path d="M0 340 q30 -12 55 0 t55 0 t55 0 t55 0 V420 H0 Z" fill="#ffc93c" />
+        </g>
+        <path d="M80 20 h60 v50 c0 20 40 40 40 80 v230 c0 18 -14 30 -30 30 h-80 c-16 0 -30 -12 -30 -30 v-230 c0 -40 40 -60 40 -80 z" fill="none" stroke="#2b124c" stroke-width="6" />
+        <rect x="52" y="190" width="116" height="62" rx="31" fill="#2b124c" />
+        <text x="110" y="231" text-anchor="middle" font-family="Shrikhand, cursive" font-size="26" fill="#fff4e6">Groovie</text>
+      </svg>
+      <span class="sticker">em breve!</span>
+    </section>
+  </main>
+
+  <footer class="foot">© <span id="year"></span> Groovie. Feito com fruta.</footer>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

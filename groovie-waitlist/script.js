@@ -1,0 +1,84 @@
+(function () {
+  const cfg = window.GROOVIE_CONFIG || {};
+  const configured = Boolean(cfg.SUPABASE_URL && cfg.SUPABASE_ANON_KEY);
+
+  const form = document.getElementById("waitlist-form");
+  const nameEl = document.getElementById("name");
+  const emailEl = document.getElementById("email");
+  const btn = document.getElementById("submit-btn");
+  const msg = document.getElementById("form-msg");
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  function show(text, kind) {
+    msg.textContent = text;
+    msg.className = "msg " + (kind || "");
+  }
+
+  function getUtm() {
+    const p = new URLSearchParams(location.search);
+    return p.get("utm_source") || p.get("ref") || null;
+  }
+
+  async function save(entry) {
+    if (!configured) {
+      // Modo demonstração: sem Supabase configurado, guarda só neste navegador.
+      const list = JSON.parse(localStorage.getItem("groovie_waitlist") || "[]");
+      if (list.some((e) => e.email === entry.email)) return "duplicate";
+      list.push({ ...entry, created_at: new Date().toISOString() });
+      localStorage.setItem("groovie_waitlist", JSON.stringify(list));
+      console.warn("[Groovie] Supabase não configurado: inscrição salva só no localStorage.");
+      return "ok";
+    }
+
+    const res = await fetch(cfg.SUPABASE_URL.replace(/\/$/, "") + "/rest/v1/waitlist", {
+      method: "POST",
+      headers: {
+        apikey: cfg.SUPABASE_ANON_KEY,
+        Authorization: "Bearer " + cfg.SUPABASE_ANON_KEY,
+        "Content-Type": "application/json",
+        Prefer: "return=minimal",
+      },
+      body: JSON.stringify(entry),
+    });
+    if (res.ok) return "ok";
+    if (res.status === 409) return "duplicate";
+    throw new Error("HTTP " + res.status);
+  }
+
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    if (form.website.value) return; // robô preencheu o campo escondido
+
+    const name = nameEl.value.trim();
+    const email = emailEl.value.trim().toLowerCase();
+
+    nameEl.setAttribute("aria-invalid", String(!name));
+    emailEl.setAttribute("aria-invalid", String(!EMAIL_RE.test(email)));
+    if (!name) { show("Conta pra gente seu nome 🙂", "err"); nameEl.focus(); return; }
+    if (!EMAIL_RE.test(email)) { show("Esse e-mail parece incompleto.", "err"); emailEl.focus(); return; }
+
+    btn.disabled = true;
+    btn.textContent = "Enviando…";
+    show("");
+
+    try {
+      const result = await save({ name, email, source: getUtm() });
+      const first = name.split(" ")[0];
+      if (result === "duplicate") {
+        show(`${first}, você já está na lista! A gente te avisa. 🧡`, "ok");
+      } else {
+        show(`Boa, ${first}! Você está na lista. Fica de olho no seu e-mail. 🍓`, "ok");
+      }
+      form.classList.add("done");
+      nameEl.disabled = emailEl.disabled = true;
+      btn.textContent = "Você está na lista ✓";
+    } catch (err) {
+      console.error(err);
+      show("Ops, não deu certo agora. Tenta de novo em instantes?", "err");
+      btn.disabled = false;
+      btn.textContent = "Quero provar primeiro";
+    }
+  });
+})();
