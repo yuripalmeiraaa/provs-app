@@ -1,13 +1,14 @@
 # Groovie · Lista de espera
 
 Landing page de lista de espera da Groovie (smoothie em garrafa). HTML, CSS e JS puros: sem build, sem dependências.
-Os inscritos (nome + e-mail) ficam salvos numa tabela do [Supabase](https://supabase.com) (plano gratuito resolve).
+Os inscritos (nome, e-mail e o sabor que querem provar primeiro) ficam salvos numa tabela do [Supabase](https://supabase.com) (plano gratuito resolve).
 
 ## Arquivos
 
 | Arquivo | O que é |
 |---|---|
 | `index.html` | A página |
+| `img/` | Personagens do clube da mata, com fundo transparente (tucano, mico, jaguatirica) |
 | `logo.svg` | Logo Groovie. em vetor (também usada como ícone da aba) |
 | `styles.css` | Visual (cores no topo, em `:root`) |
 | `script.js` | Validação e envio do formulário |
@@ -28,6 +29,9 @@ No Supabase: **Table Editor > waitlist**. Dá pra exportar em CSV para mandar e-
 ## Detalhes
 
 - **Sem Supabase configurado**, a página funciona em modo demonstração: guarda só no navegador de quem testou (útil para ver o visual, não para coletar de verdade).
+- **Votos nos sabores**: quem se inscreve pode escolher o sabor (opcional), e os botões "Quero esse" dos cartões já marcam a escolha. A contagem de votos por sabor está comentada no fim do `supabase.sql`.
+- **Já rodou o SQL antes?** Rode o `supabase.sql` de novo: ele só adiciona a coluna `flavor`, sem apagar nada.
+- **Novo sabor**: copie um `<article class="card">` e um `<label class="chip">` no `index.html`, coloque a imagem em `img/` e acrescente o valor na lista do `check (flavor in (...))` do SQL.
 - **E-mail repetido** não duplica: a pessoa vê "você já está na lista".
 - **Origem**: se o link tiver `?utm_source=instagram` (ou `?ref=amigo`), isso é salvo na coluna `source`. Assim você sabe de onde veio cada inscrito.
 - **Anti-robô**: um campo escondido descarta envios automáticos simples.

@@ -47,6 +47,16 @@
     throw new Error("HTTP " + res.status);
   }
 
+  // "Quero esse" nos cartões: marca o sabor no formulário e volta pra ele
+  document.querySelectorAll(".pick").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const radio = form.querySelector(`input[name="flavor"][value="${btn.dataset.flavor}"]`);
+      if (radio && !radio.disabled) radio.checked = true;
+      document.getElementById("lista").scrollIntoView({ block: "start" });
+      if (!nameEl.disabled) setTimeout(() => (nameEl.value ? emailEl : nameEl).focus({ preventScroll: true }), 350);
+    });
+  });
+
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (form.website.value) return; // robô preencheu o campo escondido
@@ -64,7 +74,8 @@
     show("");
 
     try {
-      const result = await save({ name, email, source: getUtm() });
+      const flavorEl = form.querySelector('input[name="flavor"]:checked');
+      const result = await save({ name, email, flavor: flavorEl ? flavorEl.value : null, source: getUtm() });
       const first = name.split(" ")[0];
       if (result === "duplicate") {
         show(`${first}, você já está na lista! A gente te avisa. 🧡`, "ok");
@@ -72,7 +83,7 @@
         show(`Boa, ${first}! Você está na lista. Fica de olho no seu e-mail. 🍓`, "ok");
       }
       form.classList.add("done");
-      nameEl.disabled = emailEl.disabled = true;
+      form.querySelectorAll("input").forEach((el) => (el.disabled = true));
       btn.textContent = "Você está na lista ✓";
     } catch (err) {
       console.error(err);
