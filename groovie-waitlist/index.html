@@ -4,14 +4,14 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Groovie. clube da mata · Lista de espera</title>
-  <meta name="description" content="Groovie: smoothie de fruta de verdade, em garrafa. Entre na lista de espera e prove primeiro." />
-  <meta property="og:title" content="Groovie · Lista de espera" />
+  <meta name="description" content="Groovie, clube da mata: smoothie de fruta de verdade, em garrafa. Entre na lista de espera e prove primeiro." />
+  <meta property="og:title" content="Groovie. clube da mata" />
   <meta property="og:description" content="Smoothie de fruta de verdade, em garrafa. Entre na lista e prove primeiro." />
-  <meta name="theme-color" content="#fffae2" />
+  <meta name="theme-color" content="#f6f1e3" />
   <link rel="icon" href="logo.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -25,110 +25,125 @@
       <svg class="logo" aria-hidden="true"><use href="#groovie-logo" /></svg>
       <span class="club">clube da mata</span>
     </a>
-    <span class="tag">Em breve</span>
+    <a class="top-cta" href="#lista">Entrar na lista</a>
   </header>
 
   <main>
-    <div class="wrap hero">
-      <section class="intro">
-        <h1>Fruta de verdade.<br />Em garrafa.</h1>
-        <p class="lead">
-          Cada sabor da Groovie tem um bicho da Mata Atlântica como mascote.
-          Estamos quase lá: entre na lista de espera e seja um dos primeiros a provar.
-        </p>
-        <div class="cast" aria-hidden="true">
-          <img src="img/tucano.webp" alt="" width="765" height="900" />
-          <img src="img/mico.webp" alt="" width="686" height="900" />
-          <img src="img/jaguatirica.webp" alt="" width="757" height="900" />
-        </div>
-      </section>
+    <section class="hero">
+      <h1><span class="thin">fruta de verdade,</span> em garrafa.</h1>
+      <p class="lead">Cada sabor tem um bicho da Mata Atlântica. Estamos quase lá.</p>
 
-      <section class="signup" id="lista">
+      <div class="cast" aria-hidden="true">
+        <img class="c1" src="img/tucano.webp" alt="" width="765" height="900" />
+        <img class="c2" src="img/mico.webp" alt="" width="686" height="900" />
+        <img class="c3" src="img/jaguatirica.webp" alt="" width="757" height="900" />
+      </div>
+
+      <div class="signup" id="lista">
         <form id="waitlist-form" class="form" novalidate>
-          <div class="field">
-            <label for="name">Seu nome</label>
-            <input id="name" name="name" type="text" autocomplete="given-name" placeholder="Como podemos te chamar?" required maxlength="80" />
-          </div>
-          <div class="field">
-            <label for="email">Seu e-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="voce@email.com" required maxlength="160" />
+          <div class="inputs">
+            <label class="sr" for="name">Seu nome</label>
+            <input id="name" name="name" type="text" autocomplete="given-name" placeholder="Seu nome" required maxlength="80" />
+            <label class="sr" for="email">Seu e-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="Seu e-mail" required maxlength="160" />
+            <button type="submit" id="submit-btn">Quero provar primeiro</button>
           </div>
 
           <fieldset class="flavors">
-            <legend>Qual você quer provar primeiro? <span>(opcional)</span></legend>
+            <legend>Qual você quer provar primeiro? <span>Se quiser, escolha um.</span></legend>
+            <div class="chips">
             <label class="chip chip-red">
               <input type="radio" name="flavor" value="frutas-vermelhas" />
-              <img src="img/tucano.webp" alt="" width="40" height="47" />
+              <img src="img/tucano.webp" alt="" width="765" height="900" />
               <span>Frutas vermelhas</span>
             </label>
             <label class="chip chip-yellow">
               <input type="radio" name="flavor" value="maracuja-manga" />
-              <img src="img/mico.webp" alt="" width="36" height="47" />
+              <img src="img/mico.webp" alt="" width="686" height="900" />
               <span>Maracujá com manga</span>
             </label>
             <label class="chip chip-purple">
               <input type="radio" name="flavor" value="acai" />
-              <img src="img/jaguatirica.webp" alt="" width="40" height="47" />
+              <img src="img/jaguatirica.webp" alt="" width="757" height="900" />
               <span>Açaí</span>
             </label>
+            </div>
           </fieldset>
 
           <!-- campo invisível anti-robô: pessoas não preenchem -->
           <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
-          <button type="submit" id="submit-btn">Quero provar primeiro</button>
           <p id="form-msg" class="msg" role="status" aria-live="polite"></p>
         </form>
-
-        <ol class="perks">
-          <li><strong>Prova antes de todo mundo</strong> no lançamento</li>
-          <li><strong>Desconto de fundador</strong> na primeira compra</li>
-          <li><strong>Seu voto conta</strong> na escolha do primeiro sabor</li>
-        </ol>
-      </section>
-    </div>
-
-    <section class="club-section" aria-labelledby="club-title">
-      <div class="wrap">
-        <h2 id="club-title">Conheça o clube.</h2>
-        <p class="club-sub">Três sabores, três bichos da Mata Atlântica.</p>
-
-        <div class="cards">
-          <article class="card card-red">
-            <img src="img/tucano.webp" alt="Tucano-de-bico-verde de óculos escuros e corrente dourada, sentado sobre morangos, framboesas e amoras" width="765" height="900" loading="lazy" />
-            <div class="card-text">
-              <p class="kicker">Smoothie</p>
-              <h3>Frutas vermelhas</h3>
-              <p class="animal"><strong>Tucano-de-bico-verde.</strong> Um encontro nas copas da Mata Atlântica.</p>
-              <button type="button" class="pick" data-flavor="frutas-vermelhas">Quero esse</button>
-            </div>
-          </article>
-
-          <article class="card card-yellow">
-            <img src="img/mico.webp" alt="Mico-leão-dourado de boné vermelho e chinelo, sentado num maracujá ao lado de uma manga" width="686" height="900" loading="lazy" />
-            <div class="card-text">
-              <p class="kicker">Smoothie</p>
-              <h3>Maracujá com manga</h3>
-              <p class="animal"><strong>Mico-leão-dourado.</strong> Uma história de recuperação nas matas do Rio.</p>
-              <button type="button" class="pick" data-flavor="maracuja-manga">Quero esse</button>
-            </div>
-          </article>
-
-          <article class="card card-purple">
-            <img src="img/jaguatirica.webp" alt="Jaguatirica de fone no pescoço e óculos na cabeça, recostada num monte de açaí" width="757" height="900" loading="lazy" />
-            <div class="card-text">
-              <p class="kicker">Smoothie</p>
-              <h3>Açaí</h3>
-              <p class="animal"><strong>Jaguatirica.</strong> Uma presença discreta na floresta.</p>
-              <button type="button" class="pick" data-flavor="acai">Quero esse</button>
-            </div>
-          </article>
-        </div>
+        <p class="fine">Quem entra na lista prova antes de todo mundo e ganha desconto de fundador.</p>
       </div>
+    </section>
+
+    <section class="band">
+      <div class="band-inner">
+        <p class="band-title">Fruta, garrafa<br />e um pouco de mata.</p>
+        <p class="band-text">
+          A Groovie nasceu da vontade de beber fruta de verdade sem complicação.
+          E como todo clube que se preze, o nosso tem membros: um tucano, um mico e uma jaguatirica,
+          três bichos que moram na Mata Atlântica.
+        </p>
+        <svg class="stamp" viewBox="0 0 200 200" aria-hidden="true">
+          <defs><path id="ring" d="M100,100 m-74,0 a74,74 0 1,1 148,0 a74,74 0 1,1 -148,0" /></defs>
+          <text><textPath href="#ring">groovie · clube da mata · groovie · clube da mata ·</textPath></text>
+          <svg x="58" y="88" width="84" height="18"><use href="#groovie-logo" /></svg>
+        </svg>
+      </div>
+    </section>
+
+    <section class="flavors-section" aria-labelledby="sabores">
+      <h2 id="sabores"><span class="thin">conheça</span> o clube</h2>
+
+      <article class="flavor flavor-red">
+        <div class="flavor-art">
+          <span class="disc" aria-hidden="true"></span>
+          <img src="img/tucano.webp" alt="Tucano-de-bico-verde de óculos escuros e corrente dourada, sentado sobre morangos, framboesas e amoras" width="765" height="900" loading="lazy" />
+        </div>
+        <div class="flavor-text">
+          <h3><span class="thin">smoothie</span> Frutas vermelhas</h3>
+          <p class="animal">Tucano-de-bico-verde</p>
+          <p class="line">Um encontro nas copas da Mata Atlântica.</p>
+          <button type="button" class="pick" data-flavor="frutas-vermelhas">Quero esse primeiro</button>
+        </div>
+      </article>
+      <article class="flavor flavor-yellow flip">
+        <div class="flavor-art">
+          <span class="disc" aria-hidden="true"></span>
+          <img src="img/mico.webp" alt="Mico-leão-dourado de boné vermelho e chinelo, sentado num maracujá ao lado de uma manga" width="686" height="900" loading="lazy" />
+        </div>
+        <div class="flavor-text">
+          <h3><span class="thin">smoothie</span> Maracujá com manga</h3>
+          <p class="animal">Mico-leão-dourado</p>
+          <p class="line">Uma história de recuperação nas matas do Rio.</p>
+          <button type="button" class="pick" data-flavor="maracuja-manga">Quero esse primeiro</button>
+        </div>
+      </article>
+      <article class="flavor flavor-purple">
+        <div class="flavor-art">
+          <span class="disc" aria-hidden="true"></span>
+          <img src="img/jaguatirica.webp" alt="Jaguatirica de fone no pescoço e óculos na cabeça, recostada num monte de açaí" width="757" height="900" loading="lazy" />
+        </div>
+        <div class="flavor-text">
+          <h3><span class="thin">smoothie</span> Açaí</h3>
+          <p class="animal">Jaguatirica</p>
+          <p class="line">Uma presença discreta na floresta.</p>
+          <button type="button" class="pick" data-flavor="acai">Quero esse primeiro</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="closing">
+      <p class="closing-big">Vem pro clube.</p>
+      <a class="top-cta big" href="#lista">Entrar na lista de espera</a>
     </section>
   </main>
 
   <footer class="foot">
-    <div class="wrap">© <span id="year"></span> Groovie. clube da mata.</div>
+    <svg class="logo" aria-hidden="true"><use href="#groovie-logo" /></svg>
+    <span>© <span id="year"></span> Groovie. clube da mata.</span>
   </footer>
 
   <script src="config.js"></script>

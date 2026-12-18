@@ -31,7 +31,7 @@ No Supabase: **Table Editor > waitlist**. Dá pra exportar em CSV para mandar e-
 - **Sem Supabase configurado**, a página funciona em modo demonstração: guarda só no navegador de quem testou (útil para ver o visual, não para coletar de verdade).
 - **Votos nos sabores**: quem se inscreve pode escolher o sabor (opcional), e os botões "Quero esse" dos cartões já marcam a escolha. A contagem de votos por sabor está comentada no fim do `supabase.sql`.
 - **Já rodou o SQL antes?** Rode o `supabase.sql` de novo: ele só adiciona a coluna `flavor`, sem apagar nada.
-- **Novo sabor**: copie um `<article class="card">` e um `<label class="chip">` no `index.html`, coloque a imagem em `img/` e acrescente o valor na lista do `check (flavor in (...))` do SQL.
+- **Novo sabor**: copie um `<article class="flavor">` e um `<label class="chip">` no `index.html`, coloque a imagem em `img/` e acrescente o valor na lista do `check (flavor in (...))` do SQL.
 - **E-mail repetido** não duplica: a pessoa vê "você já está na lista".
 - **Origem**: se o link tiver `?utm_source=instagram` (ou `?ref=amigo`), isso é salvo na coluna `source`. Assim você sabe de onde veio cada inscrito.
 - **Anti-robô**: um campo escondido descarta envios automáticos simples.
