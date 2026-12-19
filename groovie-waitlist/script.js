@@ -52,7 +52,7 @@
     btn.addEventListener("click", () => {
       const radio = form.querySelector(`input[name="flavor"][value="${btn.dataset.flavor}"]`);
       if (radio && !radio.disabled) radio.checked = true;
-      document.getElementById("lista").scrollIntoView({ block: "start" });
+      document.getElementById("lista").scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
       if (!nameEl.disabled) setTimeout(() => (nameEl.value ? emailEl : nameEl).focus({ preventScroll: true }), 350);
     });
   });
@@ -83,6 +83,7 @@
         show(`Boa, ${first}! Seu acesso antecipado está garantido. Fica de olho no seu e-mail. 🍓`, "ok");
       }
       form.classList.add("done");
+      document.dispatchEvent(new CustomEvent("groovie:inscrito"));
       form.querySelectorAll("input").forEach((el) => (el.disabled = true));
       btn.textContent = "Acesso antecipado garantido ✓";
     } catch (err) {
