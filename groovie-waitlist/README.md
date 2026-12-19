@@ -51,3 +51,18 @@ Modelo da página com os 1000 primeiros compradores. Hoje ela mostra **nomes de 
 - **Link de cada membro**: `fundadores.html#n0427` abre a página já no cartão do nº 0427 (o formato antigo `?n=427` também funciona). Clicar num cartão copia esse link, pra pessoa compartilhar.
 - **Quem não autorizou aparecer** entra com `nome: null` e aparece como "Membro fundador", só com o número.
 - **Antes de publicar de verdade**: troque os dados de exemplo pela lista real (`FUNDADORES_EXEMPLO = false` some com o aviso) e só inclua nomes de quem marcou que autoriza aparecer.
+
+## Pin digital de membro fundador (`pin.html`)
+
+Mostra o pin de cada membro e baixa como imagem PNG, desenhada no próprio navegador (sem servidor).
+
+| Arquivo | O que é |
+| --- | --- |
+| `pin.html` | A página: número, bicho do sabor e nome (opcional) |
+| `pin.css` | Visual da página (usa a base de `fundadores.css`) |
+| `pin.js` | Desenha o pin e o story no `<canvas>` e faz o download |
+
+- **Dois formatos**: **Pin** (1000×1000, fundo transparente, pra usar em qualquer lugar) e **Story** (1080×1920, no fundo da cor do sabor, com logo, número e nome).
+- **Link de cada membro**: `pin.html#n0427` abre o pin do nº 0427 já com o bicho e o nome que estão em `fundadores-dados.js`. Na página dos fundadores, clicar num cartão mostra "Ver o pin →".
+- **Compartilhar**: no celular aparece um botão que abre o compartilhamento do sistema (Instagram, WhatsApp...) com a imagem.
+- Com os dados de exemplo, qualquer número pode ser montado. Quando a lista real entrar (`FUNDADORES_EXEMPLO = false`), o bicho passa a seguir o que está cadastrado pro número.

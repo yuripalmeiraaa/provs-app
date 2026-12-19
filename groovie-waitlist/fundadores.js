@@ -134,12 +134,17 @@
     const link = location.href.split("#")[0] + marca;
     history.replaceState(null, "", marca);
     destacar(li.dataset.n, false);
+    const r = $("resultado");
     try {
       await navigator.clipboard.writeText(link);
-      $("resultado").textContent = `Link do nº ${num(li.dataset.n)} copiado.`;
+      r.textContent = `Link do nº ${num(li.dataset.n)} copiado. `;
     } catch {
-      $("resultado").textContent = `Link do nº ${num(li.dataset.n)}: ${link}`;
+      r.textContent = `Link do nº ${num(li.dataset.n)}: ${link} `;
     }
+    const pin = document.createElement("a");
+    pin.href = "pin.html" + marca;
+    pin.textContent = "Ver o pin →";
+    r.append(pin);
   });
   function pedidoNoEndereco() {
     const h = location.hash.match(/^#n(\d{1,4})$/);
