@@ -48,6 +48,6 @@ Modelo da página com os 1000 primeiros compradores. Hoje ela mostra **nomes de 
 | `fundadores.js` | Contador, busca, filtros, "Mostrar mais" e link de cada membro |
 | `fundadores-dados.js` | **A lista de membros.** Hoje é de exemplo; o formato real está explicado no topo do arquivo |
 
-- **Link de cada membro**: `fundadores.html?n=427` abre a página já no cartão do nº 0427. Clicar num cartão copia esse link, pra pessoa compartilhar.
+- **Link de cada membro**: `fundadores.html#n0427` abre a página já no cartão do nº 0427 (o formato antigo `?n=427` também funciona). Clicar num cartão copia esse link, pra pessoa compartilhar.
 - **Quem não autorizou aparecer** entra com `nome: null` e aparece como "Membro fundador", só com o número.
 - **Antes de publicar de verdade**: troque os dados de exemplo pela lista real (`FUNDADORES_EXEMPLO = false` some com o aviso) e só inclua nomes de quem marcou que autoriza aparecer.

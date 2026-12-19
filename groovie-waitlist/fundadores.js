@@ -118,7 +118,7 @@
     })
   );
 
-  // ---------- link de cada membro (?n=427) ----------
+  // ---------- link de cada membro (fundadores.html#n0427) ----------
   function destacar(n, rolar) {
     const li = $("m" + num(n));
     if (!li) return;
@@ -130,8 +130,9 @@
   grade.addEventListener("click", async (e) => {
     const li = e.target.closest(".membro");
     if (!li) return;
-    const link = location.origin + location.pathname + "?n=" + li.dataset.n;
-    history.replaceState(null, "", "?n=" + li.dataset.n);
+    const marca = "#n" + num(li.dataset.n);
+    const link = location.href.split("#")[0] + marca;
+    history.replaceState(null, "", marca);
     destacar(li.dataset.n, false);
     try {
       await navigator.clipboard.writeText(link);
@@ -140,8 +141,14 @@
       $("resultado").textContent = `Link do nº ${num(li.dataset.n)}: ${link}`;
     }
   });
-  const pedido = new URLSearchParams(location.search).get("n");
-  if (pedido && /^\d+$/.test(pedido)) requestAnimationFrame(() => destacar(Number(pedido), true));
+  function pedidoNoEndereco() {
+    const h = location.hash.match(/^#n(\d{1,4})$/);
+    const q = new URLSearchParams(location.search).get("n"); // formato antigo: ?n=427
+    const n = h ? h[1] : q && /^\d+$/.test(q) ? q : null;
+    if (n) requestAnimationFrame(() => destacar(Number(n), true));
+  }
+  addEventListener("hashchange", pedidoNoEndereco);
+  pedidoNoEndereco();
 
   aplicar();
 })();
