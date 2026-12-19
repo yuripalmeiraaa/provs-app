@@ -260,6 +260,12 @@ h3 .thin { display: block; font-size: 0.5em; letter-spacing: 0; margin-bottom: 6
   font-size: 0.9rem;
 }
 .foot .logo { width: 90px; height: 18px; }
+.foot-link { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; padding: 10px 0; }
+.foot-link:hover { color: var(--forest); }
+@media (max-width: 560px) {
+  .foot { flex-wrap: wrap; gap: 8px 16px; }
+  .foot > span { flex-basis: 100%; }
+}
 
 @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
 @keyframes spin { to { transform: rotate(360deg); } }
