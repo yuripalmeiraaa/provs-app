@@ -36,3 +36,18 @@ No Supabase: **Table Editor > waitlist**. Dá pra exportar em CSV para mandar e-
 - **Origem**: se o link tiver `?utm_source=instagram` (ou `?ref=amigo`), isso é salvo na coluna `source`. Assim você sabe de onde veio cada inscrito.
 - **Anti-robô**: um campo escondido descarta envios automáticos simples.
 - **LGPD**: antes de divulgar, vale adicionar uma linha tipo "Usamos seu e-mail só para avisar do lançamento" com link para uma política de privacidade.
+
+## Página dos membros fundadores (`fundadores.html`)
+
+Modelo da página com os 1000 primeiros compradores. Hoje ela mostra **nomes de exemplo** (com um aviso preto no topo dizendo isso) e ainda não tem link vindo da página principal.
+
+| Arquivo | O que é |
+|---|---|
+| `fundadores.html` | A página |
+| `fundadores.css` | Visual (mesmas cores e fonte da prévia) |
+| `fundadores.js` | Contador, busca, filtros, "Mostrar mais" e link de cada membro |
+| `fundadores-dados.js` | **A lista de membros.** Hoje é de exemplo; o formato real está explicado no topo do arquivo |
+
+- **Link de cada membro**: `fundadores.html?n=427` abre a página já no cartão do nº 0427. Clicar num cartão copia esse link, pra pessoa compartilhar.
+- **Quem não autorizou aparecer** entra com `nome: null` e aparece como "Membro fundador", só com o número.
+- **Antes de publicar de verdade**: troque os dados de exemplo pela lista real (`FUNDADORES_EXEMPLO = false` some com o aviso) e só inclua nomes de quem marcou que autoriza aparecer.
