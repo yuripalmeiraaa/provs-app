@@ -1,6 +1,6 @@
-# Groovie · Lista de espera
+# Groovie · Acesso antecipado
 
-Landing page de lista de espera da Groovie (smoothie em garrafa). HTML, CSS e JS puros: sem build, sem dependências.
+Landing page de acesso antecipado da Groovie (smoothie em garrafa). HTML, CSS e JS puros: sem build, sem dependências.
 Os inscritos (nome, e-mail e o sabor que querem provar primeiro) ficam salvos numa tabela do [Supabase](https://supabase.com) (plano gratuito resolve).
 
 ## Arquivos

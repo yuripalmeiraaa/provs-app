@@ -78,18 +78,18 @@
       const result = await save({ name, email, flavor: flavorEl ? flavorEl.value : null, source: getUtm() });
       const first = name.split(" ")[0];
       if (result === "duplicate") {
-        show(`${first}, você já está na lista! A gente te avisa. 🧡`, "ok");
+        show(`${first}, você já tem acesso antecipado! A gente te avisa. 🧡`, "ok");
       } else {
-        show(`Boa, ${first}! Você está na lista. Fica de olho no seu e-mail. 🍓`, "ok");
+        show(`Boa, ${first}! Seu acesso antecipado está garantido. Fica de olho no seu e-mail. 🍓`, "ok");
       }
       form.classList.add("done");
       form.querySelectorAll("input").forEach((el) => (el.disabled = true));
-      btn.textContent = "Você está na lista ✓";
+      btn.textContent = "Acesso antecipado garantido ✓";
     } catch (err) {
       console.error(err);
       show("Ops, não deu certo agora. Tenta de novo em instantes?", "err");
       btn.disabled = false;
-      btn.textContent = "Quero provar primeiro";
+      btn.textContent = "Quero acesso antecipado";
     }
   });
 })();

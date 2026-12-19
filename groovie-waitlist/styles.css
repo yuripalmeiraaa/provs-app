@@ -52,6 +52,8 @@ body {
   font-size: 0.95rem;
   transition: background 0.2s, transform 0.2s;
 }
+.top-cta { white-space: nowrap; }
+.cta-short { display: none; }
 .top-cta:hover { background: var(--forest); transform: translateY(-1px); }
 .top-cta.big { padding: 18px 34px; font-size: 1.1rem; }
 
@@ -292,6 +294,11 @@ h3 .thin { display: block; font-size: 0.5em; letter-spacing: 0; margin-bottom: 6
   .closing { padding: 40px 0 80px; }
 }
 
-@media (max-width: 380px) {
+@media (max-width: 520px) {
+  .cta-long { display: none; }
+  .cta-short { display: inline; }
+}
+
+@media (max-width: 440px) {
   .club { display: none; }
 }
