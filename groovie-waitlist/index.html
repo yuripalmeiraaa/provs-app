@@ -65,7 +65,10 @@
             <h3><span class="fino">smoothie</span> Frutas vermelhas</h3>
             <p class="bicho">Tucano-de-bico-verde</p>
             <p class="linha">Um encontro nas copas da Mata Atlântica.</p>
-            <button type="button" class="pick magnetico" data-flavor="frutas-vermelhas">Quero esse primeiro</button>
+            <div class="cena-botoes">
+              <button type="button" class="pick magnetico" data-flavor="frutas-vermelhas">Quero esse primeiro</button>
+              <button type="button" class="ler" data-historia="historia-tucano">Conhecer a história <span aria-hidden="true">→</span></button>
+            </div>
           </div>
         </article>
         <article class="cena amarelo" data-cena="1">
@@ -79,7 +82,10 @@
             <h3><span class="fino">smoothie</span> Maracujá com manga</h3>
             <p class="bicho">Mico-leão-dourado</p>
             <p class="linha">Uma história de recuperação nas matas do Rio.</p>
-            <button type="button" class="pick magnetico" data-flavor="maracuja-manga">Quero esse primeiro</button>
+            <div class="cena-botoes">
+              <button type="button" class="pick magnetico" data-flavor="maracuja-manga">Quero esse primeiro</button>
+              <button type="button" class="ler" data-historia="historia-mico">Conhecer a história <span aria-hidden="true">→</span></button>
+            </div>
           </div>
         </article>
         <article class="cena roxo" data-cena="2">
@@ -93,7 +99,10 @@
             <h3><span class="fino">smoothie</span> Açaí</h3>
             <p class="bicho">Jaguatirica</p>
             <p class="linha">Uma presença discreta na floresta.</p>
-            <button type="button" class="pick magnetico" data-flavor="acai">Quero esse primeiro</button>
+            <div class="cena-botoes">
+              <button type="button" class="pick magnetico" data-flavor="acai">Quero esse primeiro</button>
+              <button type="button" class="ler" data-historia="historia-jaguatirica">Conhecer a história <span aria-hidden="true">→</span></button>
+            </div>
           </div>
         </article>
       </div>
@@ -163,6 +172,88 @@
     </section>
   </main>
 
+  <dialog class="historia vermelho" id="historia-tucano" aria-labelledby="historia-tucano-titulo">
+    <div class="historia-topo">
+      <img src="img/tucano.webp" alt="" width="765" height="900" loading="lazy" />
+      <button type="button" class="fechar" aria-label="Fechar a história">×</button>
+    </div>
+    <div class="historia-corpo">
+      <p class="historia-kicker">01 · Tucano-de-bico-verde · <i>Ramphastos dicolorus</i></p>
+      <h2 id="historia-tucano-titulo">O jardineiro das copas</h2>
+      <div class="historia-texto">
+        <p>Lá no alto da Mata Atlântica, onde o sol bate primeiro, mora o tucano-de-bico-verde. Ele passa o dia de galho em galho atrás de fruta madura. A favorita é o coquinho roxo da palmeira-juçara.</p>
+        <p>O jeito dele comer é o segredo da floresta. Ele engole a fruta inteira, voa pra outra árvore e, um tempo depois, solta a semente longe de onde ela nasceu. Sem perceber, vai plantando a mata por onde passa.</p>
+        <p>O bicão parece pesado, mas por dentro é leve, cheio de fibras e espaços de ar. Com ele, o tucano alcança a fruta na pontinha do galho, onde bicho nenhum chega, e ainda solta calor nos dias quentes. Na hora de dormir, vira a cabeça pra trás e esconde o bico debaixo das penas.</p>
+        <p>Pesquisadores brasileiros descobriram que, nos pedaços de mata onde os tucanos e outras aves grandes sumiram, as juçaras passaram a dar sementes menores: só as pequenas ainda eram levadas por alguém. Quando o tucano some, a floresta muda.</p>
+        <p>Por isso ele é o rosto das frutas vermelhas. Vive de fruta e espalha fruta. E faz isso de óculos escuros, que ninguém é de ferro.</p>
+      </div>
+      <div class="fatos">
+        <h3>De verdade</h3>
+        <ul>
+          <li>Vive na Mata Atlântica do Sul e do Sudeste do Brasil, e também no Paraguai e no nordeste da Argentina.</li>
+          <li>Come principalmente frutas, e é um dos grandes espalhadores de sementes da floresta.</li>
+          <li>O bico é verde-claro, o peito é amarelo e alaranjado, e a barriga e a parte de baixo do rabo são vermelhas.</li>
+          <li>Faz ninho em ocos de árvores e costuma andar em grupos pequenos.</li>
+        </ul>
+      </div>
+      <button type="button" class="pick" data-flavor="frutas-vermelhas">Quero frutas vermelhas primeiro</button>
+    </div>
+  </dialog>
+  <dialog class="historia amarelo" id="historia-mico" aria-labelledby="historia-mico-titulo">
+    <div class="historia-topo">
+      <img src="img/mico.webp" alt="" width="686" height="900" loading="lazy" />
+      <button type="button" class="fechar" aria-label="Fechar a história">×</button>
+    </div>
+    <div class="historia-corpo">
+      <p class="historia-kicker">02 · Mico-leão-dourado · <i>Leontopithecus rosalia</i></p>
+      <h2 id="historia-mico-titulo">O que voltou</h2>
+      <div class="historia-texto">
+        <p>O mico-leão-dourado só existe num lugar do mundo: nas matas baixas do estado do Rio de Janeiro. É carioca de nascença, por isso o boné e o chinelo.</p>
+        <p>Nos anos 1970, ele quase sumiu. A mata tinha virado pasto, estrada e cidade, e sobravam só uns 200 micos soltos na natureza. Muita gente achou que não tinha mais volta.</p>
+        <p>Teve. Em 1974 nasceu a Reserva Biológica de Poço das Antas, em Silva Jardim. A partir de 1984, micos nascidos em zoológicos voltaram pra mata. Fazendeiros transformaram parte das terras em reservas, e corredores de árvores foram replantados pra ligar uma mata à outra. Até um viaduto coberto de vegetação foi construído por cima da BR-101, só pros bichos atravessarem.</p>
+        <p>Aí, em 2016, veio a febre amarela e levou perto de um terço dos micos. Os pesquisadores adaptaram uma vacina e vacinaram centenas deles, um por um. Em 2023, a contagem chegou a cerca de 4.800 micos na natureza, o maior número desde que começaram a contar.</p>
+        <p>Mico vive em família. O grupo divide a comida, dorme junto num oco de árvore e o pai e os irmãos mais velhos ajudam a carregar os filhotes, que quase sempre nascem gêmeos. Por isso ele é o rosto do maracujá com manga: doce, solar e com uma história de virada.</p>
+      </div>
+      <div class="fatos">
+        <h3>De verdade</h3>
+        <ul>
+          <li>Vive só na Mata Atlântica de baixada do estado do Rio de Janeiro, principalmente na bacia do rio São João.</li>
+          <li>Anda em grupos familiares de 2 a 8 micos, e os filhotes costumam nascer gêmeos.</li>
+          <li>Come frutas, néctar e insetos, que ele caça com os dedos compridos dentro das bromélias.</li>
+          <li>Continua ameaçado de extinção, mas é um dos casos de recuperação mais conhecidos do mundo.</li>
+        </ul>
+      </div>
+      <button type="button" class="pick" data-flavor="maracuja-manga">Quero maracujá com manga primeiro</button>
+    </div>
+  </dialog>
+  <dialog class="historia roxo" id="historia-jaguatirica" aria-labelledby="historia-jaguatirica-titulo">
+    <div class="historia-topo">
+      <img src="img/jaguatirica.webp" alt="" width="757" height="900" loading="lazy" />
+      <button type="button" class="fechar" aria-label="Fechar a história">×</button>
+    </div>
+    <div class="historia-corpo">
+      <p class="historia-kicker">03 · Jaguatirica · <i>Leopardus pardalis</i></p>
+      <h2 id="historia-jaguatirica-titulo">A que ninguém vê</h2>
+      <div class="historia-texto">
+        <p>Dá pra passar a vida inteira andando na mata sem ver uma jaguatirica. Mas ela provavelmente já viu você.</p>
+        <p>É um gato selvagem do tamanho de um cachorro médio. Durante o dia, descansa escondida num galho ou no meio do mato fechado. Quando escurece, sai sozinha pra rodar um território que conhece de cor.</p>
+        <p>Sobe em árvore, nada bem e caça de tudo um pouco: roedores, gambás, aves, lagartos. Anda sem fazer barulho e só aparece quando quer.</p>
+        <p>Cada jaguatirica tem um desenho de manchas só dela, como uma impressão digital. É assim que os pesquisadores sabem quem é quem: espalham câmeras pela mata, que tiram foto quando um bicho passa, e comparam as manchas.</p>
+        <p>Pra viver, ela precisa de floresta grande e conectada. Por isso ela é o rosto do açaí: roxo-escuro como a noite em que ela anda, e na dela, de fone e óculos.</p>
+      </div>
+      <div class="fatos">
+        <h3>De verdade</h3>
+        <ul>
+          <li>Vive do sul dos Estados Unidos ao norte da Argentina, e a Mata Atlântica é uma das casas dela.</li>
+          <li>Pesa mais ou menos de 8 a 15 quilos, e os machos são maiores que as fêmeas.</li>
+          <li>É mais ativa à noite e vive sozinha, cada uma no seu território.</li>
+          <li>As manchas de cada uma são únicas e permitem reconhecer cada bicho nas fotos das câmeras.</li>
+        </ul>
+      </div>
+      <button type="button" class="pick" data-flavor="acai">Quero açaí primeiro</button>
+    </div>
+  </dialog>
+
   <footer class="foot">
     <svg class="logo" aria-hidden="true"><use href="#groovie-logo" /></svg>
     <a class="foot-link" href="fundadores.html">Membros fundadores</a>
@@ -171,6 +262,7 @@
 
   <script src="config.js"></script>
   <script src="script.js"></script>
+  <script src="historias.js"></script>
   <script src="motion.js"></script>
 </body>
 </html>
