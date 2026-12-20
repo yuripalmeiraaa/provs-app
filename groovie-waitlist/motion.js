@@ -125,10 +125,6 @@
 
   // "Quero esse primeiro" dentro das cenas: o script.js já marca o sabor e rola até o formulário.
 
-  // Faixas que correm, mais rápido quando a pessoa rola.
-  const faixas = $$(".faixa p").map((el, n) => ({ el, x: 0, dir: n % 2 ? 1 : -1 }));
-  let ultimoY = scrollY, vel = 0;
-
   // Bichos da abertura seguem o mouse (ou só a rolagem, no celular).
   const cast = $$(".cast img");
   let mx = 0, my = 0;
@@ -140,16 +136,6 @@
   }
 
   function quadro() {
-    const dy = scrollY - ultimoY;
-    ultimoY = scrollY;
-    vel += (Math.min(40, Math.abs(dy)) - vel) * 0.12;
-    faixas.forEach((f) => {
-      const metade = f.el.scrollWidth / 2;
-      f.x += f.dir * (0.6 + vel * 0.35);
-      if (f.x <= -metade) f.x += metade;
-      if (f.x > 0) f.x -= metade;
-      f.el.style.transform = `translate3d(${f.x}px,0,0)`;
-    });
     if (scrollY < innerHeight * 1.2) {
       cast.forEach((img) => {
         const prof = Number(img.dataset.prof);

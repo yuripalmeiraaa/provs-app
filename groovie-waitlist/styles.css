@@ -79,16 +79,9 @@ a { color: inherit; }
 .cast .c3 { rotate: 6deg; animation: flutua 6.5s ease-in-out -4s infinite; }
 @keyframes flutua { 50% { translate: 0 -14px; } }
 
-/* faixas que correm */
-.faixas { position: relative; z-index: 2; padding: clamp(30px, 6vw, 70px) 0; overflow: hidden; }
-.faixa { overflow: hidden; white-space: nowrap; padding: 16px 0; font-size: clamp(28px, 4.6vw, 64px); font-weight: 800; letter-spacing: -.03em; line-height: 1; }
-.faixa p { display: inline-flex; will-change: transform; }
-.f1 { background: var(--tinta); color: var(--creme); rotate: -3deg; width: 110%; margin-left: -5%; }
-.f2 { background: var(--amarelo); rotate: 2.4deg; width: 110%; margin-left: -5%; margin-top: -10px; }
-.f2 p { font-weight: 300; }
-
 /* o clube: cenas fixas na tela enquanto rola */
-.clube { position: relative; }
+.clube { position: relative; margin-top: clamp(20px, 4vw, 50px); }
+.palco { border-radius: clamp(28px, 4vw, 56px) clamp(28px, 4vw, 56px) 0 0; }
 .palco { position: relative; background: var(--fundo, var(--vermelho)); transition: background-color .7s var(--suaviza), color .5s; overflow: hidden; }
 .clube-titulo { position: absolute; top: clamp(78px, 11vh, 110px); left: clamp(20px, 5vw, 64px); z-index: 3; font-size: clamp(22px, 2.2vw, 30px); font-weight: 800; letter-spacing: -.03em; }
 .pontos { position: absolute; right: clamp(16px, 3vw, 40px); top: 50%; translate: 0 -50%; z-index: 3; display: grid; gap: 12px; list-style: none; margin: 0; padding: 0; }
