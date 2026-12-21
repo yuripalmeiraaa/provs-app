@@ -363,3 +363,11 @@ html:has(.historia[open]) { overflow: hidden; }
 .tracos dd { margin: 0; font-size: 16px; }
 .fatos p { margin-top: 10px; font-size: 16px; line-height: 1.5; }
 @media (max-width: 420px) { .tracos div { grid-template-columns: 1fr; gap: 2px; } }
+
+/* chamada para a página da turma (na principal) */
+.chamada-turma { max-width: 900px; margin: auto; padding: clamp(40px, 7vw, 90px) 20px clamp(10px, 3vw, 30px); text-align: center; }
+.chamada-texto { margin-top: 18px; font-size: clamp(32px, 4.6vw, 60px); font-weight: 800; letter-spacing: -.045em; line-height: 1.02; text-wrap: balance; }
+.mil-selo-centro { position: relative; font-size: clamp(54px, 8vw, 96px); font-weight: 800; letter-spacing: -.06em; line-height: 1; font-variant-numeric: tabular-nums; }
+.mil-selo-centro span { display: block; font-size: .32em; font-weight: 600; letter-spacing: 0; text-align: center; }
+.foot-links { display: flex; gap: 22px; flex-wrap: wrap; }
+.pagina-turma { padding-top: 40px; }

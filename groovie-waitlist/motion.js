@@ -48,7 +48,7 @@
     };
     requestAnimationFrame(passo);
   }
-  if (!calmo) {
+  if (contador && !calmo) {
     contador.textContent = "0";
     new IntersectionObserver((itens, obs) => {
       if (itens.some((x) => x.isIntersecting)) { contar(); obs.disconnect(); }
@@ -123,18 +123,21 @@
     passos.forEach((p, i) => { if (p.getBoundingClientRect().top < meio) n = i; });
     mostrarPasso(n);
   }
-  addEventListener("scroll", passoNoScroll, { passive: true });
-  addEventListener("resize", passoNoScroll);
-  passoNoScroll();
+  if (cena) {
+    addEventListener("scroll", passoNoScroll, { passive: true });
+    addEventListener("resize", passoNoScroll);
+    passoNoScroll();
+  }
 
   // Cenas do clube: o palco fica preso na tela e cada terço da rolagem mostra um bicho.
   const clube = document.querySelector(".clube");
-  const palco = clube.querySelector(".palco");
-  const cenas = $$(".cena", palco);
-  const pontos = $$(".pontos li", palco);
+  const palco = clube && clube.querySelector(".palco");
+  const cenas = clube ? $$(".cena", palco) : [];
+  const pontos = clube ? $$(".pontos li", palco) : [];
   const fundos = ["#f2543d", "#ffbe2e", "#a64d9a"];
   let ativa = -1;
   function cenasNoScroll() {
+    if (!clube) return;
     const caixa = clube.getBoundingClientRect();
     const total = caixa.height - innerHeight;
     const p = Math.min(0.9999, Math.max(0, -caixa.top / total));
@@ -149,7 +152,7 @@
     }
   }
 
-  // "Quero esse primeiro" dentro das cenas: o script.js já marca o sabor e rola até o formulário.
+  // "Quero esse primeiro" nas cenas: turma.js leva até o formulário da página principal.
 
   // Bichos da abertura seguem o mouse (ou só a rolagem, no celular).
   const cast = $$(".cast img");

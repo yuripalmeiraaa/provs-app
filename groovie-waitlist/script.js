@@ -57,6 +57,16 @@
     });
   });
 
+  // Vindo da página da turma (index.html#sabor-acai): marca o sabor e mostra o formulário.
+  const pedido = location.hash.match(/^#sabor-([a-z-]+)$/);
+  if (pedido) {
+    const radio = form.querySelector('input[name="flavor"][value="' + pedido[1] + '"]');
+    if (radio) {
+      radio.checked = true;
+      requestAnimationFrame(() => document.getElementById("lista").scrollIntoView({ block: "start" }));
+    }
+  }
+
   form.addEventListener("submit", async (ev) => {
     ev.preventDefault();
     if (form.website.value) return; // robô preencheu o campo escondido

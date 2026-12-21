@@ -12,6 +12,7 @@ Os inscritos (nome, e-mail e o sabor que querem provar primeiro) ficam salvos nu
 | `logo.svg` | Logo Groovie. em vetor (também usada como ícone da aba) |
 | `styles.css` | Visual (cores no topo, em `:root`) |
 | `script.js` | Validação e envio do formulário |
+| `turma.html` / `turma.js` | Página "A turma": como os três se conheceram, as cenas de cada bicho e os perfis. O "Quero … primeiro" leva ao formulário da principal com o sabor marcado |
 | `historias.js` | Abre e fecha o painel com a história de cada bicho ("Conhecer a história" em cada cena) |
 | `historias.md` | As três histórias em texto corrido, pra usar em embalagem, Instagram etc. |
 | `motion.js` | Animações: letras do título, bichos que seguem o mouse, cenas do clube presas na tela, contador, confete e cursor. Quem liga "reduzir movimento" no celular ou no computador vê a página parada |
