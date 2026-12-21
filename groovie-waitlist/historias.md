@@ -1,72 +1,103 @@
-# Histórias do clube da mata
+# Groovie: cada um no seu ritmo
 
-Textos dos três bichos da Groovie, baseados no que se sabe de verdade sobre cada espécie. Antes de imprimir em embalagem, vale pedir pra um biólogo revisar.
+## Como os três se conheceram
 
-## 01. O jardineiro das copas
+Em uma manhã de verão no Rio de Janeiro, um mico-leão-dourado resolveu explorar um caminho que nunca tinha percorrido.
 
-**Tucano-de-bico-verde** (*Ramphastos dicolorus*) · smoothie de frutas vermelhas
+No meio do caminho, encontrou uma árvore carregada de frutas. Lá em cima, um tucano experimentava praticamente todas elas.
 
-> Um encontro nas copas da Mata Atlântica.
+Debaixo da árvore, uma jaguatirica tentava dormir.
 
-Lá no alto da Mata Atlântica, onde o sol bate primeiro, mora o tucano-de-bico-verde. Ele passa o dia de galho em galho atrás de fruta madura. A favorita é o coquinho roxo da palmeira-juçara.
+Tentava.
 
-O jeito dele comer é o segredo da floresta. Ele engole a fruta inteira, voa pra outra árvore e, um tempo depois, solta a semente longe de onde ela nasceu. Sem perceber, vai plantando a mata por onde passa.
+Depois de muita conversa, algumas reclamações e uma quantidade considerável de frutas derrubadas, os três acabaram passando o dia juntos.
 
-O bicão parece pesado, mas por dentro é leve, cheio de fibras e espaços de ar. Com ele, o tucano alcança a fruta na pontinha do galho, onde bicho nenhum chega, e ainda solta calor nos dias quentes. Na hora de dormir, vira a cabeça pra trás e esconde o bico debaixo das penas.
+Um queria descobrir o mundo.
 
-Pesquisadores brasileiros descobriram que, nos pedaços de mata onde os tucanos e outras aves grandes sumiram, as juçaras passaram a dar sementes menores: só as pequenas ainda eram levadas por alguém. Quando o tucano some, a floresta muda.
+A outra queria aproveitar o momento.
 
-Por isso ele é o rosto das frutas vermelhas. Vive de fruta e espalha fruta. E faz isso de óculos escuros, que ninguém é de ferro.
+E o terceiro queria experimentar tudo pelo caminho.
 
-**De verdade**
+Eram completamente diferentes, mas tinham uma coisa em comum.
 
-- Vive na Mata Atlântica do Sul e do Sudeste do Brasil, e também no Paraguai e no nordeste da Argentina.
-- Come principalmente frutas, e é um dos grandes espalhadores de sementes da floresta.
-- O bico é verde-claro, o peito é amarelo e alaranjado, e a barriga e a parte de baixo do rabo são vermelhas.
-- Faz ninho em ocos de árvores e costuma andar em grupos pequenos.
+Cada um tinha seu próprio ritmo.
 
-## 02. O que voltou
+E foi assim que nasceu a turma da Groovie.
 
-**Mico-leão-dourado** (*Leontopithecus rosalia*) · smoothie de maracujá com manga
+## Mico-leão-dourado: O que não consegue ficar parado.
 
-> Uma história de recuperação nas matas do Rio.
+Possíveis nomes: Vicente, Dudu ou Caíque. Sabor: maracujá com manga.
 
-O mico-leão-dourado só existe num lugar do mundo: nas matas baixas do estado do Rio de Janeiro. É carioca de nascença, por isso o boné e o chinelo.
+Nascido nas florestas da baixada costeira do Rio de Janeiro, cresceu em uma família grande, onde todo mundo cuidava de todo mundo.
 
-Nos anos 1970, ele quase sumiu. A mata tinha virado pasto, estrada e cidade, e sobravam só uns 200 micos soltos na natureza. Muita gente achou que não tinha mais volta.
+Desde pequeno, era o primeiro a acordar e o primeiro a querer descobrir o que existia depois da próxima árvore. Já se perdeu algumas vezes por causa dessa curiosidade, mas sempre voltou com alguma novidade para contar.
 
-Teve. Em 1974 nasceu a Reserva Biológica de Poço das Antas, em Silva Jardim. A partir de 1984, micos nascidos em zoológicos voltaram pra mata. Fazendeiros transformaram parte das terras em reservas, e corredores de árvores foram replantados pra ligar uma mata à outra. Até um viaduto coberto de vegetação foi construído por cima da BR-101, só pros bichos atravessarem.
+Quando seus irmãos mais novos nasceram, aprendeu a carregá-los nas costas. Foi assim que descobriu que as melhores aventuras são aquelas que a gente compartilha.
 
-Aí, em 2016, veio a febre amarela e levou perto de um terço dos micos. Os pesquisadores adaptaram uma vacina e vacinaram centenas deles, um por um. Em 2023, a contagem chegou a cerca de 4.800 micos na natureza, o maior número desde que começaram a contar.
+Hoje, é aquele amigo que marca uma trilha às seis da manhã de domingo, convence todo mundo a ir e ainda pergunta o que vão fazer depois.
 
-Mico vive em família. O grupo divide a comida, dorme junto num oco de árvore e o pai e os irmãos mais velhos ajudam a carregar os filhotes, que quase sempre nascem gêmeos. Por isso ele é o rosto do maracujá com manga: doce, solar e com uma história de virada.
+Tem energia de sobra, um coração enorme e uma dificuldade absurda de ficar quieto.
 
-**De verdade**
+**Sua filosofia de vida:** Se é pra viver, bora viver direito.
 
-- Vive só na Mata Atlântica de baixada do estado do Rio de Janeiro, principalmente na bacia do rio São João.
-- Anda em grupos familiares de 2 a 8 micos, e os filhotes costumam nascer gêmeos.
-- Come frutas, néctar e insetos, que ele caça com os dedos compridos dentro das bromélias.
-- Continua ameaçado de extinção, mas é um dos casos de recuperação mais conhecidos do mundo.
+- **Personalidade:** espontâneo, curioso e agregador.
+- **Rolê favorito:** trilha, cachoeira e futebol com os amigos.
+- **Maior defeito:** inventar moda.
+- **Superpoder:** transformar qualquer dia comum em uma aventura.
+- **Representa:** energia e conexão.
 
-## 03. A que ninguém vê
+**A inspiração real:** O mico-leão-dourado é uma espécie exclusiva da Mata Atlântica do estado do Rio de Janeiro. Vive em grupos familiares e todos participam dos cuidados com os filhotes, inclusive carregando-os nas costas.
 
-**Jaguatirica** (*Leopardus pardalis*) · smoothie de açaí
+## Jaguatirica: A que faz tudo no próprio tempo.
 
-> Uma presença discreta na floresta.
+Possíveis nomes: Bela, Nina ou Duda. Sabor: açaí.
 
-Dá pra passar a vida inteira andando na mata sem ver uma jaguatirica. Mas ela provavelmente já viu você.
+Cresceu entre as montanhas e as florestas do Rio de Janeiro. Desde pequena, sempre gostou de explorar o mundo sozinha.
 
-É um gato selvagem do tamanho de um cachorro médio. Durante o dia, descansa escondida num galho ou no meio do mato fechado. Quando escurece, sai sozinha pra rodar um território que conhece de cor.
+Enquanto todo mundo queria saber onde era o próximo rolê, ela já tinha descoberto um lugar secreto para assistir ao pôr do sol.
 
-Sobe em árvore, nada bem e caça de tudo um pouco: roedores, gambás, aves, lagartos. Anda sem fazer barulho e só aparece quando quer.
+Foi passando tempo na própria companhia que aprendeu a confiar nos seus instintos. Conhece caminhos que ninguém conhece, percebe detalhes que passam despercebidos e dificilmente muda de opinião só porque todo mundo pensa diferente.
 
-Cada jaguatirica tem um desenho de manchas só dela, como uma impressão digital. É assim que os pesquisadores sabem quem é quem: espalham câmeras pela mata, que tiram foto quando um bicho passa, e comparam as manchas.
+Tem uma beleza natural, um jeito independente e uma coleção de manchas que ninguém no mundo consegue copiar.
 
-Pra viver, ela precisa de floresta grande e conectada. Por isso ela é o rosto do açaí: roxo-escuro como a noite em que ela anda, e na dela, de fone e óculos.
+É aquela amiga que demora três dias para responder uma mensagem, aparece do nada com um convite incrível e vai embora na hora que quiser.
 
-**De verdade**
+E, sinceramente, ela está muito bem assim.
 
-- Vive do sul dos Estados Unidos ao norte da Argentina, e a Mata Atlântica é uma das casas dela.
-- Pesa mais ou menos de 8 a 15 quilos, e os machos são maiores que as fêmeas.
-- É mais ativa à noite e vive sozinha, cada uma no seu território.
-- As manchas de cada uma são únicas e permitem reconhecer cada bicho nas fotos das câmeras.
+**Sua filosofia de vida:** Eu vou. Só não disse que horas.
+
+- **Personalidade:** independente, observadora e autêntica.
+- **Rolê favorito:** praia vazia, pôr do sol e um samba à noite.
+- **Maior defeito:** desaparecer sem avisar.
+- **Superpoder:** descobrir os melhores lugares antes de virarem moda.
+- **Representa:** liberdade e autenticidade.
+
+**A inspiração real:** A jaguatirica possui hábitos predominantemente solitários e noturnos. Cada indivíduo apresenta um padrão particular de manchas na pelagem, característica que permite diferenciá-los.
+
+## Tucano-de-bico-verde: O que conhece todo mundo.
+
+Possíveis nomes: Pedro, Zeca ou Cadu. Sabor: frutas vermelhas.
+
+Desde pequeno, tinha duas grandes paixões na vida. Conhecer lugares novos e experimentar frutas diferentes.
+
+Cresceu entre as copas das árvores da Mata Atlântica, voando de um canto para o outro, sempre procurando alguma coisa gostosa para comer.
+
+De tanto viajar, acabou conhecendo gente em tudo quanto é lugar. Mas foi um dia, ao voltar para uma região que não visitava havia muito tempo, que percebeu algo curioso.
+
+Algumas das sementes das frutas que havia comido pelo caminho tinham se transformado em pequenas árvores.
+
+Sem perceber, estava deixando um pouco de vida por onde passava.
+
+Desde então, decidiu continuar fazendo aquilo que sabia fazer de melhor. Explorar, experimentar e compartilhar coisas boas.
+
+É aquele amigo que chega à praia sozinho, cumprimenta quinze pessoas pelo caminho e volta com um convite para um churrasco que nem sabia que existia.
+
+**Sua filosofia de vida:** Coisa boa a gente espalha por aí.
+
+- **Personalidade:** comunicativo, descontraído e otimista.
+- **Rolê favorito:** praia, altinha e resenha no quiosque.
+- **Maior defeito:** falar mais do que deveria.
+- **Superpoder:** fazer amizade em qualquer lugar.
+- **Representa:** alegria e generosidade.
+
+**A inspiração real:** Inspirado no tucano-de-bico-verde, presente na Mata Atlântica. Ele se alimenta de diversas frutas e desempenha um papel importante na dispersão de sementes, contribuindo para a regeneração das florestas.

@@ -101,6 +101,32 @@
   }, { threshold: 0.15, rootMargin: "0px 0px -8% 0px" });
   $$("[data-reveal]").forEach((el) => ver.observe(el));
 
+  // Como os três se conheceram: o parágrafo no meio da tela define o momento da cena.
+  const cena = document.querySelector(".origem-cena");
+  const passos = $$(".passo");
+  let passoAtual = -2;
+  function mostrarPasso(n) {
+    if (n === passoAtual) return;
+    passoAtual = n;
+    const classes = ["origem-cena"];
+    for (let i = 0; i <= n; i++) classes.push("a" + i);
+    if (n >= 0) classes.push("x" + n);
+    cena.className = classes.join(" ");
+    passos.forEach((p, i) => {
+      p.classList.toggle("agora", i === n);
+      p.classList.toggle("lido", i < n);
+    });
+  }
+  function passoNoScroll() {
+    const meio = innerHeight * 0.55;
+    let n = -1;
+    passos.forEach((p, i) => { if (p.getBoundingClientRect().top < meio) n = i; });
+    mostrarPasso(n);
+  }
+  addEventListener("scroll", passoNoScroll, { passive: true });
+  addEventListener("resize", passoNoScroll);
+  passoNoScroll();
+
   // Cenas do clube: o palco fica preso na tela e cada terço da rolagem mostra um bicho.
   const clube = document.querySelector(".clube");
   const palco = clube.querySelector(".palco");
