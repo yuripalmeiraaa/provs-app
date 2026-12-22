@@ -23,7 +23,7 @@ Leia `references/estilos.md` antes de definir o visual.
 1. **Trabalhe fora do repositório** (scratchpad). Nunca faça commit do vídeo, da fonte ou do rosto da pessoa.
 2. `ffprobe` no original. Se vier abaixo de 1080x1920, avise e peça o arquivo original; os cortes continuam valendo depois da troca.
 3. `engine/quadros.sh in.mp4 f` e `ffmpeg -i in.mp4 voz.wav`.
-4. **Tempos:** com roteiro, `engine/alinhar.py`. Confira os limites com as pausas que ele imprime.
+4. **Tempos:** prefira `engine/transcrever.py`, que dá o tempo de cada palavra e o que foi dito de fato. Corrija nomes próprios e siglas (ele troca "IRS" por "IAS"). Sem acesso ao modelo e com roteiro, use `engine/alinhar.py`.
 5. **Tabela de planos:** uma linha por frase: tempo, fala ou apoio, o que aparece, legenda. Alterne a cada 1 a 3 s. A tela de apoio mostra o que a frase diz, não um enfeite.
 6. **Texto atrás da pessoa** (1 ou 2 vezes por vídeo): `engine/recorte.py` só nesses trechos.
 7. Monte a cena e veja a prévia: `node engine/previa.mjs cena.html folha.jpg 7 0.5 1.2 ...`, com um tempo no meio e um na entrada de cada plano.
@@ -37,6 +37,7 @@ Leia `references/estilos.md` antes de definir o visual.
 - Legenda em até 3 linhas curtas, uma palavra grande por bloco. Não deixe palavra curta sozinha numa linha.
 - Item que ainda não entrou fica com opacidade 0; só deslocar deixa pedaço aparecendo na borda.
 - Palavra grande: `white-space:nowrap` e folga nas bordas contando o zoom.
+- Objeto que entra não pode cruzar a legenda: traga de lado ou de cima. Carimbo sempre com fundo opaco e sem tapar a data.
 - Efeito sonoro sempre abaixo da voz (`--sfx` entre 0.25 e 0.35).
 - Só gere imagem por desenho próprio, material da pessoa ou fonte com licença. Não copie os arquivos das referências.
 - Não altere rosto ou corpo de quem aparece no vídeo.
