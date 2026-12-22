@@ -1,0 +1,13 @@
+@font-face{font-family:Instr;src:url(../fonts/instrument-serif-latin-400-normal.woff2)}
+@font-face{font-family:Instr;font-style:italic;src:url(../fonts/instrument-serif-latin-400-italic.woff2)}
+@font-face{font-family:Anton;src:url(../fonts/anton-latin-400-normal.woff2)}
+@font-face{font-family:Mono;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2)}
+@font-face{font-family:Mont;font-weight:600;src:url(../fonts/montserrat-latin-600-normal.woff2)}
+@font-face{font-family:Mont;font-weight:800;src:url(../fonts/montserrat-latin-800-normal.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#000;overflow:hidden}
+#stage{position:relative;overflow:hidden;font-family:Mont,sans-serif}
+.scene,.fill{position:absolute;inset:0;overflow:hidden}
+.scene{visibility:hidden}
+.c{position:absolute;left:50%;top:50%;will-change:transform}
+.l{display:inline-block;white-space:pre}

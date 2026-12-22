@@ -1,0 +1,12 @@
+<!doctype html><html lang=pt-BR><meta charset=utf-8><link rel=stylesheet href="../engine/base.css"><link rel=stylesheet href="../engine/fala.css">
+<body><div id=stage></div><script src="../engine/motion.js"></script><script src="../engine/fala.js"></script><script>
+const {set,tw,E}=M,pop=Fala.pop;
+Fala({dur:7,
+ // vídeo real: quadros:'f', n:210, recorte:'m'. Sem ele, um boneco desenhado ocupa o lugar.
+ boneco:'<svg class=fill viewBox="0 0 108 192"><rect width=108 height=192 fill=#8a6748 /><circle cx=54 cy=82 r=19 fill=#e2b48c /><path d="M12 192Q14 112 54 110Q94 112 96 192Z" fill=#efe9df /></svg>',
+ legendas:[[0,1.9,'a pergunta|é sempre a|*mesma:'],[2,4.4,'qual é o|*prazo?'],[4.5,6.9,'e a resposta|*muda tudo']],
+ falas:[[0,2,1,1.14],[4.5,7,1.4,1.15]],
+ telas:[{a:2,b:4.5,tema:'lar',html:'<div class="c pap cal"><div class=top>PRAZO</div><div class=m>15</div><div class=y>abril</div></div>',
+  anima:({$})=>t=>set($('.cal'),{y:-250+(1-pop(t,.03))*900,r:-5+t*2})}]});
+M.sfx(2.2,'pop',.5);
+</script></body></html>

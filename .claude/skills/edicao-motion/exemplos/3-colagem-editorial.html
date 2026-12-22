@@ -1,0 +1,38 @@
+<!doctype html><meta charset=utf-8><link rel=stylesheet href=../engine/base.css>
+<style>
+:root{--v:#0b9a4a;--e:#052b19}
+.t1{font:600 66px/1 Mont;letter-spacing:-.05em;white-space:nowrap}
+.t2{font:italic 320px/.9 Instr;letter-spacing:-.045em;white-space:nowrap;color:var(--v)}
+.claro{color:#10201a}.escuro{background:radial-gradient(circle at 50% 60%,#0c5c36,#03140c 75%);color:#fff}.escuro .t2{color:#3fe08a}
+.arco{border:4px dotted #0b9a4a88;border-radius:50%;width:900px;height:900px}
+.cel{width:380px;height:560px;border-radius:26px;display:grid;place-items:center;color:#fff;font:120px Anton;box-shadow:0 20px 50px #0008}
+</style>
+<div id=stage>
+<div class="scene claro" id=a><div class="c arco"></div><div class=c id=nota1></div><div class=c id=nota2></div><div class=c id=torc></div><div class="c t1">Todo mundo diz</div><div class="c t2">eu tava</div></div>
+<div class="scene claro" id=b><div class="c arco"></div><div class=c id=cad></div><div class="c t1">mas ninguém</div><div class="c t2">mostra</div></div>
+<div class="scene escuro" id=d><div class=c id=grade style="display:grid;grid-template-columns:repeat(4,380px);gap:26px"></div><div class=fill style="background:radial-gradient(ellipse at 50% 50%,#03140ccc 25%,#03140c22 70%)"></div><div class="c t1">sua história em</div><div class="c t2">check-ins</div></div>
+<div class="scene escuro" id=f><div class="c arco" style="border-color:#3fe08a66"></div><div class=c id=selo></div><div class="c t1">agora dá pra</div><div class="c t2">provar</div></div>
+</div>
+<script src=../engine/motion.js></script><script>
+M.init({dur:7});const {tw,kf,E,set,split,lettersIn}=M,$=q=>document.querySelector(q);
+M.paper($('#a'),{cor:'#e3eee2'});M.paper($('#b'),{cor:'#e3eee2'});
+// recorte com meio-tom: camada PB + pontos + tinta verde. Troque por foto recortada (PNG) com a mesma pilha de filtros
+const mt=`<pattern id=mt width=9 height=9 patternUnits=userSpaceOnUse patternTransform=rotate(35)><circle cx=4 cy=4 r=2.1 fill=#0006 /></pattern>`;
+torc.innerHTML=`<svg width=900 height=1050 viewBox="0 0 900 1050" style="filter:drop-shadow(0 18px 22px #0006)"><defs>${mt}<linearGradient id=pl x2=1><stop offset=0 stop-color=#f2f2ee /><stop offset=1 stop-color=#6e6e6a /></linearGradient><clipPath id=co><path id=cp d="M120 1050Q120 720 330 640L345 560Q270 500 285 380Q300 230 450 230Q600 230 615 380Q630 500 555 560L570 640Q780 720 780 1050ZM150 800L60 420L20 250Q40 200 90 230L150 400L290 690ZM750 800L840 420L880 250Q860 200 810 230L750 400L610 690Z"/></clipPath></defs><g stroke=#fff stroke-width=26 stroke-linejoin=round><use href=#cp /></g><g clip-path=url(#co)><rect width=900 height=1050 fill=url(#pl) /><path d="M0 1050V700Q250 640 340 640Q450 740 560 640Q650 640 900 700V1050Z" fill=#0b9a4a /><path d="M210 640h110v410H210zM580 640h110v410H580z" fill=#e9f3ea /><path d="M270 400Q290 220 450 220T630 400Q560 320 450 330T270 400Z" fill=#1c1c1a /><path d="M400 500Q450 550 500 500" stroke=#222 stroke-width=12 fill=#fff /><g fill=#222><circle cx=395 cy=430 r=11 /><circle cx=505 cy=430 r=11 /></g><rect width=900 height=1050 fill=url(#mt) /></g></svg>`;
+const ing=n=>`<svg width=420 height=210 viewBox="0 0 420 210" style="filter:drop-shadow(0 10px 14px #0005)"><path d="M0 0H420V75a30 30 0 0 0 0 60V210H0V135a30 30 0 0 0 0-60Z" fill=#d9e8c9 /><rect x=26 y=22 width=368 height=166 fill=none stroke=#0b7a3c stroke-width=5 /><path d="M300 22V188" stroke=#0b7a3c stroke-width=5 stroke-dasharray="10 9"/><text x=46 y=122 font-family=Anton font-size=62 fill=#0b7a3c>INGRESSO</text><text x=347 y=122 text-anchor=middle font-family=Anton font-size=46 fill=#0b7a3c>${n}</text></svg>`;
+nota1.innerHTML=ing('A7');nota2.innerHTML=ing('C3');
+cad.innerHTML=`<svg width=620 height=720 viewBox="0 0 310 360" style="filter:drop-shadow(0 20px 20px #0006)"><path d="M75 170V110a80 80 0 0 1 160 0V170" fill=none stroke=#8b928b stroke-width=34 /><path d="M75 170V110a80 80 0 0 1 160 0V170" fill=none stroke=#e6ebe4 stroke-width=12 /><rect x=30 y=160 width=250 height=185 rx=26 fill=#0b9a4a /><rect x=30 y=160 width=250 height=185 rx=26 fill=url(#mt) /><circle cx=155 cy=235 r=26 fill=#052b19 /><path d="M143 245h24l9 60h-42z" fill=#052b19 /></svg>`;
+grade.innerHTML=[...Array(16)].map((_,i)=>`<div class=cel style="background:linear-gradient(${i*47}deg,hsl(${[150,140,165,95][i%4]},60%,${14+i*7%26}%),#04110b)">${1990+i*7%37}</div>`).join('');
+selo.innerHTML=`<svg width=640 height=640 viewBox="-100 -100 200 200"><path d="${[...Array(48)].map((_,i)=>{const r=i%2?84:95,a=i/48*6.2832;return(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}).join('')}Z" fill=#3fe08a /><circle r=68 fill=none stroke=#052b19 stroke-width=3 /><path id=ck d="M-34 2L-10 27L36-25" fill=none stroke=#052b19 stroke-width=15 stroke-linecap=round stroke-linejoin=round pathLength=1 stroke-dasharray=1 /></svg>`;
+// título em dois níveis: linha pequena seca + palavra-herói com letras em cascata
+const tit=q=>{const a=$(q+' .t1'),b=$(q+' .t2'),L=split(b);return(t,y,s=1)=>{set(a,{y:y-215,o:tw(t,.02,.14),blur:tw(t,.02,.2,12,0)});set(b,{y,s});lettersIn(L,t-.14,{y:70,r:10,st:.025})}};
+const TA=tit('#a'),TB=tit('#b'),TD=tit('#d'),TF=tit('#f');
+const arco=(q,t)=>set($(q+' .arco'),{y:160,r:t*14,s:tw(t,0,.6,.7,1,E.expoOut)});
+// recortes brotam de baixo com passo de colagem (12 qps) para parecer stop-motion
+const st=t=>Math.floor(t*12)/12;
+M.scene('#a',0,1.9,t=>{TA(t,-520);arco('#a',t);set(torc,{y:tw(t,.1,.55,1500,440,E.back),r:Math.sin(st(t)*9)*1.2,s:1+t*.03});set(nota1,{x:-330,y:tw(t,.3,.8,1300,-60,E.back),r:-18+st(t)*8});set(nota2,{x:350,y:tw(t,.38,.9,1300,60,E.back),r:22-st(t)*7})}).sfx(.16,'pop').sfx(.35,'whoosh');
+M.scene('#b',1.9,3.5,t=>{TB(t,-480);arco('#b',t);const q=tw(t,.05,.35,-1500,300,E.in);set(cad,{y:q,r:t<.35?8:Math.sin((t-.35)*22)*9*Math.exp(-(t-.35)*5),s:1+t*.03})}).sfx(2.25,'hit');
+M.scene('#d',3.5,5.2,t=>{TD(t,40,.95);set(grade,{r:-14,x:tw(t,0,1.7,120,-120,E.lin),y:tw(t,0,1.7,500,-300,E.io),s:tw(t,0,1.7,1.25,1,E.out)})}).negativo(3.5).sfx(3.5,'whoosh').sfx(3.62,'hit',.6);
+M.scene('#f',5.2,7,t=>{TF(t,-480);arco('#f',t);set(selo,{y:260,s:tw(t,.2,.5,2.6,1,E.in)*(1+Math.max(0,t-.5)*.03),r:tw(t,.2,.5,-40,-8,E.in),o:tw(t,.18,.26)});ck.style.strokeDashoffset=1-tw(t,.55,.8,0,1,E.io)}).sfx(5.7,'hit').sfx(5.95,'tick');
+M.blur([.05,.6],[1.9,2.35],[3.5,3.8],[5.35,5.75]).grain(.2);
+</script>
