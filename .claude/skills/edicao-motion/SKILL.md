@@ -31,6 +31,12 @@ Leia `references/estilos.md` antes de definir o visual.
    `node engine/render.mjs cena.html final.mp4 --audio voz.wav --sub 5 --partes 4 --sfx 0.3 --crf 18 --folha final.jpg`
 9. Confira duração, sincronia e volume antes de entregar.
 
+## Paleta
+
+Os exemplos usam laranja e creme. A paleta azul da empresa está em `paletas/azul.json` (azul #4D98F5, azul profundo #254E7C, marinho #141D2E, fundo branco a cinza) e **é o padrão para os vídeos da marca**. Para trocar só as cores de uma edição pronta:
+`python3 engine/recolorir.py paletas/azul.json cena.html nova.html fala.css nova.css fala.js nova.js`
+Recolorir também `fala.css` e `fala.js` (em cópias ao lado da cena). Para outra marca, amostre as cores da arte enviada e crie outro JSON.
+
 ## Regras que evitam erro
 
 - Zoom alternado: um plano aproxima, o seguinte afasta. Variação de 10 a 30%, mais um tranco curto no corte.
