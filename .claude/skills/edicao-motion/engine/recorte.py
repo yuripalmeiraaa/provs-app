@@ -13,7 +13,9 @@ prev=None;k=0
 for a,b in TR:
     prev=None
     for i in range(int(a*30)+1,int(b*30)+2):
-        im=cv2.imread(D+f'f/{i:05d}.jpg');rgb=cv2.cvtColor(im,cv2.COLOR_BGR2RGB);k+=33
+        im=cv2.imread(D+f'f/{i:05d}.jpg');
+        if im is None:break  # passou do último quadro
+        rgb=cv2.cvtColor(im,cv2.COLOR_BGR2RGB);k+=33
         r=sg.segment_for_video(mp.Image(image_format=mp.ImageFormat.SRGB,data=rgb),k)
         m=1-np.squeeze(r.confidence_masks[0].numpy_view()).astype(np.float32);m=cv2.resize(m,(1080,1920),interpolation=cv2.INTER_CUBIC) if m.shape[:2]!=(1920,1080) else m
         m=gf(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY).astype(np.float32)/255,m,25,1e-3)
